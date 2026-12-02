@@ -1,7 +1,53 @@
 # 03 — Setup e infraestrutura
 
 ## 1. Estado
-Nenhum repositório ou ambiente foi inicializado nesta etapa. Este documento é um roteiro, não instrução de instalação já testada. Escolher versões compatíveis e registrar comandos efetivamente executados na fase 00.
+
+Ambiente de desenvolvimento verificado em 02/12/2026.
+Repositório Git local inicializado através do GitHub Desktop.
+
+A subfase 00.01 está em andamento.
+A publicação e sincronização remota ainda precisam ser validadas.
+
+### 1.1. Ambiente local
+
+- Sistema operacional: Windows.
+- Terminal: PowerShell 5.1.
+- Editor: Visual Studio Code.
+- Diretório oficial: `C:\Repo\LifeForge`.
+- Versionamento visual: GitHub Desktop.
+- Branch principal: `main`.
+
+O GitHub Desktop será utilizado em conjunto com o terminal
+para operações de versionamento e validações técnicas.
+
+### 1.2. Versões verificadas
+
+| Ferramenta | Versão |
+|---|---|
+| Git | 2.54.0.windows.1 |
+| Node.js | 24.15.0 |
+| pnpm | 10.33.4 |
+| Docker CLI | 29.4.1 |
+| Docker Engine | 29.4.1 |
+| Docker Compose | 5.1.3 |
+| Visual Studio Code | 1.147.0 |
+
+As versões acima representam o ambiente instalado e verificado.
+A compatibilidade e fixação das versões do projeto serão
+homologadas nas respectivas subfases.
+
+### 1.3. Versionamento inicial
+
+- Identidade Git configurada.
+- Branch padrão global configurada como `main`.
+- Repositório local criado pelo GitHub Desktop.
+- `.gitattributes` criado automaticamente e ajustado para LF.
+- Scripts Windows `.bat` e `.cmd` configurados com CRLF.
+- Repositório com visibilidade pública aprovada.
+- `.gitignore` inicial criado manualmente e testado.
+- Documentação oficial rastreada pelo Git.
+
+Nenhuma dependência da aplicação foi instalada até esta etapa.
 
 ## 2. Pré-requisitos
 Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.

@@ -1,6 +1,16 @@
 # 07 — Roadmap oficial
 
-16 fases 00–15. Cada subfase: explicar, implementar, testar, corrigir, validar, documentar, commit. Nenhuma concluída. Critérios abaixo são gates, não apenas código escrito. Sem prazos artificiais.
+16 fases 00–15. Cada subfase: explicar, implementar, testar,
+corrigir, validar, documentar, commit.
+
+Desenvolvimento iniciado em 02/12/2026.
+Fase 00 em andamento, subfase 00.01.
+
+Consulte 08_DEV_STATE.md para o registro atualizado
+do progresso e das evidências de implementação.
+
+Critérios abaixo são gates, não apenas código escrito.
+Sem prazos artificiais.
 
 ## 00 — Fundação
 00.01 repositório GitHub; 00.02 monorepo; 00.03 pnpm workspace; 00.04 Next/React/TS; 00.05 Fastify; 00.06 Docker/Postgres; 00.07 Prisma; 00.08 env; 00.09 lint/formatação/testes; 00.10 GitHub Actions.

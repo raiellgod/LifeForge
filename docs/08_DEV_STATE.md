@@ -1,6 +1,24 @@
 # 08 — Estado e continuidade
 
-Data de consolidação: 2026-12-01. Planejamento conceitual aprovado; desenvolvimento NÃO iniciado. Não há repositório, branch, schema, deploy, testes ou Figma confirmados. Próximo passo 00.01. Os dez Markdown são a base inicial, não evidência de implementação.
+Data de consolidação do planejamento: 2026-12-01.
+Última atualização de desenvolvimento: 2026-12-02.
+
+Planejamento conceitual aprovado.
+Desenvolvimento iniciado na fase 00 — Fundação.
+
+- Subfase atual: 00.01 — Criação do repositório GitHub.
+- Diretório oficial: `C:\Repo\LifeForge`.
+- Repositório Git local: confirmado.
+- Branch atual: `main`.
+- Versionamento: GitHub Desktop e terminal.
+- Commit inicial: `e8c5632` — Initial commit.
+- Documentação oficial: 10 arquivos rastreados.
+- Repositório remoto: pendente de validação.
+- Aplicação, schema, deploy e Figma: não implementados.
+- Testes de aplicação: ainda não configurados.
+
+Os dez documentos Markdown permanecem como fonte de verdade
+do planejamento e da continuidade do desenvolvimento.
 
 ## 1. Método de trabalho obrigatório
 Português brasileiro. IA como professor e parceiro, não apenas gerador de código. Explicar o que, por quê e como; detalhar criação de arquivos, comandos, dependências, configuração, execução e validação. Não economizar detalhes necessários para aprender. Explorar tecnologias novas quando justificadas, explicar tradeoffs, estimular autonomia, celebrar marcos reais, apontar erros e questionar decisões ruins. Não expandir escopo sem aprovação. Mudanças pequenas: Procure/Troque por; grandes: solicitar arquivo atual e devolver inteiro. Não inventar conteúdo de arquivos. Implementar → testar → corrigir → validar → documentar → commit → avançar. Commits em inglês, revisão diff/status antes e depois do stage. Backend/banco fonte de verdade. Não marcar concluído sem evidência de testes.
@@ -30,9 +48,107 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 ## 4. Registro de desenvolvimento
 | Fase | Estado | Evidência |
 |---|---|---|
-| 00–15 | Não iniciadas | Nenhum teste ou commit de implementação |
+| 00.01 | Em andamento | Repositório local, commit inicial, documentação e testes do gitignore |
+| 00.02–00.10 | Não iniciadas | Aguardando conclusão da 00.01 |
+| 01–15 | Não iniciadas | Sem implementação |
+
+### 2026-12-02 — Fase 00.01
+
+#### Objetivo
+
+Criar, configurar, validar e publicar o repositório
+oficial do LifeForge.
+
+#### Decisões técnicas
+
+- Nome do repositório: LifeForge.
+- Diretório local: `C:\Repo\LifeForge`.
+- Inicialização local através do GitHub Desktop.
+- Utilização conjunta de interface gráfica e terminal.
+- Branch principal: `main`.
+- Preservar o commit inicial automático.
+- Padronizar arquivos textuais em LF através do `.gitattributes`.
+- Preservar CRLF para scripts Windows `.bat` e `.cmd`.
+- Manter o repositório público desde o início, conforme decisão do proprietário.
+- Utilizar o README.md como apresentação pública do projeto.
+- Centralizar as instruções de continuidade para IA no 08_DEV_STATE.md.
+- Revisar informações sensíveis antes de publicar arquivos e commits.
+- Criar `.gitignore` específico para a stack aprovada.
+- Não definir licença do código sem homologação.
+
+#### Arquivos
+
+- `.gitattributes`: criado pelo GitHub Desktop e ajustado para padronização de quebras de linha.
+- `.gitignore`: criado manualmente.
+- `README.md`: apresentação pública, identidade, escopo, stack planejada, roadmap e estado do projeto.
+- `docs/03_SETUP.md`: registro do ambiente verificado.
+- `docs/07_ROADMAP.md`: atualização do estado.
+- `docs/08_DEV_STATE.md`: registro do desenvolvimento.
+
+#### Validações executadas
+
+- Git, Node.js, pnpm, Docker, Compose e VS Code disponíveis.
+- Docker Engine respondendo com a versão 29.4.1.
+- Identidade Git configurada.
+- Branch padrão global: main.
+- Raiz Git confirmada com git rev-parse --show-toplevel.
+- Branch atual confirmada com git branch --show-current.
+- Histórico confirmado com git log --oneline.
+- Dez documentos oficiais confirmados com git ls-files.
+- Conteúdo original de .gitattributes inspecionado.
+- Avisos de conversão LF/CRLF identificados durante revisão do diff.
+- Política de quebras de linha ajustada e validada.
+- git ls-files --eol confirmou LF no índice e nos arquivos rastreados.
+- git check-attr confirmou LF para Markdown e CRLF para scripts .bat e .cmd.
+- git diff --check não apresentou problemas de whitespace.
+- Visualização inicial do README público validada no VS Code.
+- Visibilidade pública aprovada pelo proprietário.
+
+#### Testes do gitignore
+
+| Caminho | Resultado |
+|---|---|
+| .env | Ignorado |
+| backend/.env | Ignorado |
+| node_modules/test.txt | Ignorado |
+| .next/test.txt | Ignorado |
+| .env.example | Não ignorado |
+| pnpm-lock.yaml | Não ignorado |
+| docs/08_DEV_STATE.md | Rastreado pelo Git |
+
+Resultado: verificações aprovadas para os caminhos consultados.
+
+#### Histórico Git
+
+- e8c5632 — Initial commit.
+
+#### Pendências
+
+- Validar alterações da documentação.
+- Revisar arquivos antes e depois do stage.
+- Realizar commit de configuração e documentação.
+- Publicar ou conectar o repositório remoto.
+- Validar sincronização local e remota.
+- Registrar conclusão da subfase 00.01.
+
+#### Próxima subfase
+
+00.02 — Estrutura do monorepo, somente após concluir a 00.01.
 
 Ao concluir cada subfase registrar data, branch, arquivos alterados, decisões, comandos e resultados, testes, commit e próxima ação. Atualizar documento dono da regra, não duplicar versões divergentes. Se mudar decisão aprovada, registrar motivo e aprovação. Propostas e pendências não são autorização para inventar regra.
 
 ## 5. Prompt de continuidade
-> Vamos desenvolver o LifeForge 1.0. Leia integralmente README e os nove arquivos de docs. Trabalhe em PT-BR como professor e pair-programmer. O planejamento está aprovado, mas não há implementação confirmada. Comece pela fase 00.01, verificando meu ambiente e o estado real do repositório. Explique cada comando, arquivo e decisão, não pule etapas. Respeite o escopo, segurança, acessibilidade e regras de negócio. Se houver pendência, resolva comigo antes de implementar a regra afetada. Ao concluir uma subfase, teste, corrija, documente e faça o commit antes de avançar.
+
+> Vamos continuar o desenvolvimento do LifeForge 1.0.
+> Leia integralmente o README e os nove arquivos de docs.
+> Trabalhe em PT-BR como professor e pair-programmer.
+> Utilize os documentos oficiais como fonte de verdade.
+> Consulte o registro mais recente de desenvolvimento e valide
+> o estado real do repositório antes de implementar.
+> Explique cada comando, arquivo, tecnologia e decisão.
+> Não pule etapas, não invente arquivos existentes e não
+> expanda o escopo sem aprovação.
+> Respeite a arquitetura, segurança, acessibilidade,
+> identidade visual e regras de negócio.
+> Ao concluir uma subfase, teste, corrija, valide,
+> documente e faça o commit antes de avançar.

@@ -1,0 +1,22 @@
+# 03 — Setup e infraestrutura
+
+## 1. Estado
+Nenhum repositório ou ambiente foi inicializado nesta etapa. Este documento é um roteiro, não instrução de instalação já testada. Escolher versões compatíveis e registrar comandos efetivamente executados na fase 00.
+
+## 2. Pré-requisitos
+Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.
+
+## 3. Sequência de bootstrap
+Criar repositório; clonar; inicializar Next.js na raiz com TS/App Router/Tailwind/src; criar workspace incluindo backend; inicializar Fastify TS; configurar Compose PostgreSQL; Prisma e migração inicial; variáveis de ambiente; endpoint de saúde sem dados pessoais; validar comunicação frontend/backend/banco; lint/typecheck/testes/CI. Comandos exatos serão explicados e validados passo a passo. Não executar migração destrutiva em produção.
+
+## 4. Serviços locais propostos
+`lifeforge-postgres`, `lifeforge-redis` (opcional), `lifeforge-n8n` (opcional), `lifeforge-evolution` (opcional). Banco `lifeforge`; separar credenciais e bases dos serviços de automação conforme necessidade. Volumes persistentes, healthchecks, rede privada; não expor PostgreSQL/Redis publicamente. Redis não obrigatório no core.
+
+## 5. Variáveis propostas (nomes a homologar)
+`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_API_URL`, `CORS_ORIGINS`, `DATA_ENCRYPTION_KEY`, `STORAGE_ENDPOINT`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY`, `REDIS_URL`, `N8N_WEBHOOK_SECRET`, `EVOLUTION_API_URL`, `EVOLUTION_API_KEY`, credenciais de e-mail. Apenas valores fictícios em `.env.example`; nunca segredos em Git ou variáveis NEXT_PUBLIC. Chaves de criptografia separadas do banco, rotação e backup seguro.
+
+## 6. Operação e custo
+Meta aprovada: gratuito ou mínimo investimento. R$0 ideal, até R$30 aceitável e R$50 limite sugerido, não orçamento aprovado. Candidatos a verificar na época do deploy: Vercel/Netlify (web), Render/VPS (API), Neon/Supabase (Postgres), Cloudflare R2 (objetos), Upstash (Redis opcional), Resend (e-mail), Sentry (erros), GitHub Actions. Não há preços ou disponibilidade verificados. n8n/Evolution locais opcionais. Separar dev/staging/prod, backups automatizados e testes de restauração, monitorar custo/erros, compressão de imagens e paginação. Não sacrificar segurança por custo; adiar recursos se necessário.
+
+## 7. Validação proposta
+Frontend `pnpm lint`, `pnpm tsc --noEmit`; backend lint e `pnpm tsc --noEmit`; scripts de testes e build definidos na fase 00. Antes de commit revisar `git diff --stat` e `git status --short`; após stage revisar `git diff --stat --cached` e `git status --short`. Commits em inglês. Licenças de fontes/dependências e código próprio a revisar antes da release.

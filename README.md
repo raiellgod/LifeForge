@@ -247,8 +247,8 @@ Consulte o [Roadmap oficial](docs/07_ROADMAP.md).
 - Planejamento da versão 1.0 aprovado.
 - Desenvolvimento iniciado em 02/12/2026.
 - Fase atual: 00 — Fundação.
-- Última subfase validada: 00.01 — Criação do repositório GitHub.
-- Próxima subfase: 00.02 — Estrutura do monorepo.
+- Última subfase validada tecnicamente: 00.02 — Estrutura do monorepo.
+- Próxima subfase: 00.03 — Configuração do pnpm workspace.
 - Repositório local inicializado.
 - Repositório remoto conectado e sincronizado.
 - Documentação oficial versionada.
@@ -265,6 +265,20 @@ disponibilizadas conforme a conclusão das etapas
 de configuração do ambiente.
 
 Consulte o [Setup e Infraestrutura](docs/03_SETUP.md).
+
+### Estrutura inicial
+
+| Diretório | Responsabilidade |
+|---|---|
+| `backend/` | API e regras de negócio |
+| `infrastructure/` | Configurações de infraestrutura |
+| `docs/` | Documentação técnica |
+
+O frontend será inicializado na raiz do monorepo
+durante a configuração do Next.js.
+
+A estrutura será expandida progressivamente
+conforme o roadmap oficial.
 
 ## Documentação técnica
 

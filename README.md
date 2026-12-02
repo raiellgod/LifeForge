@@ -247,8 +247,10 @@ Consulte o [Roadmap oficial](docs/07_ROADMAP.md).
 - Planejamento da versão 1.0 aprovado.
 - Desenvolvimento iniciado em 02/12/2026.
 - Fase atual: 00 — Fundação.
-- Subfase atual: 00.01 — Criação do repositório GitHub.
+- Última subfase validada: 00.01 — Criação do repositório GitHub.
+- Próxima subfase: 00.02 — Estrutura do monorepo.
 - Repositório local inicializado.
+- Repositório remoto conectado e sincronizado.
 - Documentação oficial versionada.
 
 O LifeForge encontra-se em desenvolvimento.

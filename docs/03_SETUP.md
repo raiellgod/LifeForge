@@ -5,8 +5,13 @@
 Ambiente de desenvolvimento verificado em 02/12/2026.
 Repositório Git local inicializado através do GitHub Desktop.
 
-A subfase 00.01 está em andamento.
-A publicação e sincronização remota ainda precisam ser validadas.
+A subfase 00.01 teve sua configuração técnica validada
+em 02/12/2026.
+
+O repositório local está conectado e sincronizado
+com o GitHub.
+
+Próxima subfase: 00.02 — Estrutura do monorepo.
 
 ### 1.1. Ambiente local
 
@@ -17,8 +22,15 @@ A publicação e sincronização remota ainda precisam ser validadas.
 - Versionamento visual: GitHub Desktop.
 - Branch principal: `main`.
 
-O GitHub Desktop será utilizado em conjunto com o terminal
-para operações de versionamento e validações técnicas.
+O GitHub Desktop foi utilizado para inicializar
+e publicar o repositório.
+
+As operações de stage, commit, push e validação
+serão realizadas preferencialmente pelo terminal
+integrado do Visual Studio Code.
+
+O GitHub Desktop permanece como ferramenta auxiliar
+para visualização de alterações e histórico.
 
 ### 1.2. Versões verificadas
 
@@ -48,6 +60,23 @@ homologadas nas respectivas subfases.
 - Documentação oficial rastreada pelo Git.
 
 Nenhuma dependência da aplicação foi instalada até esta etapa.
+
+### 1.4. Repositório remoto
+
+- URL: https://github.com/raiellgod/LifeForge
+- Remote: `origin`.
+- Branch local: `main`.
+- Branch remota: `origin/main`.
+- Upstream configurado.
+- Sincronização inicial validada em 02/12/2026.
+- Visibilidade definida pelo proprietário: pública.
+- Licença do código: pendente de homologação.
+
+A publicação inicial foi realizada através
+da opção Publish repository do GitHub Desktop.
+
+Os próximos commits poderão ser enviados
+diretamente através do comando `git push`.
 
 ## 2. Pré-requisitos
 Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.

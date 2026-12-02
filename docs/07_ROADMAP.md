@@ -4,7 +4,9 @@
 corrigir, validar, documentar, commit.
 
 Desenvolvimento iniciado em 02/12/2026.
-Fase 00 em andamento, subfase 00.01.
+Fase 00 em andamento.
+Subfase 00.01 validada tecnicamente.
+Próxima subfase: 00.02.
 
 Consulte 08_DEV_STATE.md para o registro atualizado
 do progresso e das evidências de implementação.

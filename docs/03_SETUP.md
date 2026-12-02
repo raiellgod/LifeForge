@@ -11,7 +11,10 @@ em 02/12/2026.
 O repositório local está conectado e sincronizado
 com o GitHub.
 
-Próxima subfase: 00.02 — Estrutura do monorepo.
+A estrutura inicial do monorepo foi criada
+e validada tecnicamente na subfase 00.02.
+
+Próxima subfase: 00.03 — Configuração do pnpm workspace.
 
 ### 1.1. Ambiente local
 
@@ -77,6 +80,24 @@ da opção Publish repository do GitHub Desktop.
 
 Os próximos commits poderão ser enviados
 diretamente através do comando `git push`.
+
+### 1.5. Estrutura inicial do monorepo
+
+Diretórios criados:
+
+- `backend/`
+- `infrastructure/`
+
+Cada diretório possui README.md documentando
+suas responsabilidades.
+
+Os diretórios pertencem ao repositório Git principal.
+
+A configuração compartilhada do VS Code está localizada em
+`.vscode/settings.json`, definindo UTF-8, LF, quebra de linha
+final e remoção de espaços finais durante o salvamento.
+
+Nenhuma dependência da aplicação foi instalada.
 
 ## 2. Pré-requisitos
 Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.

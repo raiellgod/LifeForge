@@ -6,11 +6,12 @@ Data de consolidação do planejamento: 2026-12-01.
 Planejamento conceitual aprovado.
 Desenvolvimento iniciado na fase 00 — Fundação.
 
-- Última subfase validada: 00.01 — Criação do repositório GitHub.
-- Próxima subfase: 00.02 — Estrutura do monorepo.
+- Última subfase validada tecnicamente: 00.02 — Estrutura do monorepo.
+- Próxima subfase: 00.03 — Configuração do pnpm workspace.
 - Diretório oficial: `C:\Repo\LifeForge`.
 - Repositório Git local: confirmado.
-- Branch atual: `main`.
+- Branch principal: `main`.
+- Branch de desenvolvimento da 00.02: `chore/monorepo-structure`.
 - Versionamento: terminal integrado do VS Code.
 - GitHub Desktop: ferramenta auxiliar.
 - Commit inicial: `e8c5632` — Initial commit.
@@ -55,7 +56,8 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | Fase | Estado | Evidência |
 |---|---|---|
 | 00.01 | Validada tecnicamente | Repositório local e remoto sincronizados, documentação versionada e configurações testadas |
-| 00.02–00.10 | Não iniciadas | Aguardando conclusão da 00.01 |
+| 00.02 | Validada tecnicamente | Diretórios iniciais, documentação auxiliar e raiz Git compartilhada |
+| 00.03–00.10 | Não iniciadas | Aguardando encerramento da 00.02 |
 | 01–15 | Não iniciadas | Sem implementação |
 
 ### 2026-12-02 — Fase 00.01
@@ -163,6 +165,81 @@ Nenhuma dependência da aplicação instalada.
 Nenhuma funcionalidade de versões futuras implementada.
 
 Ao concluir cada subfase registrar data, branch, arquivos alterados, decisões, comandos e resultados, testes, commit e próxima ação. Atualizar documento dono da regra, não duplicar versões divergentes. Se mudar decisão aprovada, registrar motivo e aprovação. Propostas e pendências não são autorização para inventar regra.
+
+### 2026-12-02 — Fase 00.02
+
+#### Objetivo
+
+Estabelecer a estrutura inicial do monorepo,
+respeitando a arquitetura oficial do LifeForge.
+
+#### Branch
+
+`chore/monorepo-structure`
+
+#### Decisões técnicas
+
+- Manter o frontend Next.js na raiz do repositório.
+- Manter o backend em diretório independente.
+- Centralizar a infraestrutura em infrastructure/.
+- Utilizar monorepo com um único histórico Git.
+- Utilizar backend em monólito modular.
+- Documentar os diretórios iniciais com README.md.
+- Não criar estruturas de versões futuras antecipadamente.
+- Utilizar branches de curta duração por subfase.
+- Realizar commits e pushes pelo terminal do VS Code.
+
+#### Arquivos criados
+
+- `backend/README.md`
+- `infrastructure/README.md`
+
+#### Arquivos atualizados
+
+- `README.md`
+- `docs/02_ARCHITECTURE.md`
+- `docs/03_SETUP.md`
+- `docs/07_ROADMAP.md`
+- `docs/08_DEV_STATE.md`
+
+#### Comandos executados
+
+- `git switch -c chore/monorepo-structure`
+- `git branch --show-current`
+- `git branch`
+- `mkdir -p backend infrastructure`
+- `pwd`
+- `ls -la`
+- `ls -la backend`
+- `ls -la infrastructure`
+- `git check-ignore backend/README.md infrastructure/README.md`
+- `git -C backend rev-parse --show-toplevel`
+- `git -C infrastructure rev-parse --show-toplevel`
+
+#### Validações
+
+- Diretório oficial confirmado.
+- Branch de desenvolvimento confirmada.
+- Diretórios backend e infrastructure presentes.
+- Arquivos README.md presentes.
+- Novos documentos não ignorados pelo Git.
+- Ambos os diretórios pertencem à mesma raiz Git.
+- Nenhum repositório Git aninhado identificado.
+
+#### Encerramento
+
+Estrutura inicial validada tecnicamente.
+
+Commit, publicação da branch, integração à main
+e sincronização final pendentes.
+
+Nenhuma dependência da aplicação instalada.
+Nenhum serviço executável configurado.
+Nenhuma funcionalidade futura implementada.
+
+#### Próxima subfase
+
+00.03 — Configuração do pnpm workspace.
 
 ## 5. Prompt de continuidade
 

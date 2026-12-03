@@ -58,7 +58,7 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | 00.01 | Validada tecnicamente | Repositório local e remoto sincronizados, documentação versionada e configurações testadas |
 | 00.02 | Concluída | Estrutura validada, commit 7dffcc4, Pull Request #1 e merge e5e8535 |
 | 00.03 | Concluída | Dois pacotes reconhecidos, filtros funcionais e lockfile consistente |
-| 00.04 | Validada tecnicamente | Frontend executável, App Router, TypeScript e Tailwind CSS |
+| 00.04 | Concluída | Frontend executável, commit 4ee4d05, Pull Request #3 e merge c1d3bcd |
 | 00.05–00.10 | Não iniciadas | Aguardando encerramento da 00.04 |
 | 01–15 | Não iniciadas | Sem implementação |
 
@@ -366,10 +366,8 @@ chore/pnpm-workspace
 
 #### Histórico Git
 
-- a93578b (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from raiellgod/chore/pnpm-workspace
-- c603b01 (origin/chore/pnpm-workspace, chore/pnpm-workspace) chore: configure pnpm workspace and package manifests
-- 7f47e24 docs: finalize monorepo structure phase
-- e5e8535 Merge pull request #1 from raiellgod/chore/monorepo-structure
+- c603b01 — chore: configure pnpm workspace and package manifests.
+- a93578b — Merge pull request #2.
 
 #### Observações
 
@@ -479,12 +477,33 @@ preservando os blocos gerados pelo Next.js.
 - Design System definitivo não implementado.
 - Nenhuma funcionalidade de versões futuras introduzida.
 
+#### Histórico Git
+
+- 4ee4d05 — feat: initialize Next.js frontend foundation.
+- c1d3bcd — Merge pull request #3.
+
+#### Validação da integração
+
+- 14 arquivos novos ou modificados.
+- 1809 inserções e 13 remoções.
+- Branch de desenvolvimento publicada.
+- Pull Request #3 integrado à main.
+- Atualização local por fast-forward.
+- Sincronização com origin/main confirmada.
+- Working tree sem alterações pendentes.
+
 #### Encerramento
 
-Fundação do frontend implementada.
+Subfase 00.04 concluída em 03/12/2026.
 
-Commit, publicação da branch, Pull Request,
-merge e sincronização final pendentes.
+Fundação do frontend implementada, validada,
+versionada e integrada à branch principal.
+
+Os avisos de formatação Markdown serão avaliados
+na subfase 00.09.
+
+O Design System definitivo e as funcionalidades
+de negócio permanecem reservados às respectivas fases.
 
 #### Próxima subfase
 

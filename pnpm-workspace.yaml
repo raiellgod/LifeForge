@@ -1,0 +1,5 @@
+packages:
+  - "backend"
+
+sharedWorkspaceLockfile: true
+engineStrict: true

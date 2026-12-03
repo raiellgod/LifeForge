@@ -14,7 +14,9 @@ com o GitHub.
 A estrutura inicial do monorepo foi criada
 e validada tecnicamente na subfase 00.02.
 
-Próxima subfase: 00.03 — Configuração do pnpm workspace.
+O pnpm workspace foi configurado e validado na 00.03.
+
+Próxima subfase: 00.04 — Next.js, React e TypeScript.
 
 ### 1.1. Ambiente local
 
@@ -116,6 +118,57 @@ A presença das extensões foi verificada em 02/12/2026.
 
 A configuração definitiva e os testes de integração
 ocorrerão nas subfases correspondentes.
+
+### 1.7. Configuração do pnpm workspace
+
+Configuração inicial validada em 02/12/2026.
+
+#### Versões definidas
+
+| Ferramenta | Requisito |
+|---|---|
+| Node.js | >=24.15.0 <25 |
+| pnpm | 10.33.4 |
+| Versão inicial dos pacotes | 0.1.0 |
+
+Versões declaradas nos manifestos do projeto.
+
+A versão do pnpm é centralizada no packageManager
+do package.json da raiz.
+
+#### Pacotes
+
+- lifeforge-web: raiz do repositório.
+- lifeforge-api: diretório backend/.
+
+#### Configurações
+
+- Lockfile compartilhado.
+- engineStrict habilitado.
+- Pacotes privados para impedir publicação acidental no npm.
+- Repositório GitHub permanece público.
+
+#### Comandos de validação
+
+```bash
+node --version
+pnpm --version
+
+pnpm install --lockfile-only
+pnpm list -r --depth -1
+
+pnpm --filter lifeforge-web exec node -p "process.cwd()"
+pnpm --filter lifeforge-api exec node -p "process.cwd()"
+
+pnpm install --frozen-lockfile --lockfile-only
+```
+
+Todos os comandos apresentaram os resultados esperados.
+
+Nenhuma dependência da aplicação foi adicionada.
+
+O pnpm-lock.yaml deve ser versionado e atualizado
+pelo gerenciador de pacotes, não manualmente.
 
 ## 2. Pré-requisitos
 Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.

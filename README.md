@@ -247,8 +247,8 @@ Consulte o [Roadmap oficial](docs/07_ROADMAP.md).
 - Planejamento da versão 1.0 aprovado.
 - Desenvolvimento iniciado em 02/12/2026.
 - Fase atual: 00 — Fundação.
-- Última subfase validada tecnicamente: 00.03 — Configuração do pnpm workspace.
-- Próxima subfase: 00.04 — Next.js, React e TypeScript.
+- Última subfase validada tecnicamente: 00.04 — Fundação do frontend.
+- Próxima subfase: 00.05 — Backend Fastify.
 - Repositório local inicializado.
 - Repositório remoto conectado e sincronizado.
 - Documentação oficial versionada.
@@ -277,6 +277,11 @@ Consulte o [Setup e Infraestrutura](docs/03_SETUP.md).
 | `backend/package.json` | Manifesto do backend |
 | `pnpm-workspace.yaml` | Configuração do workspace |
 | `pnpm-lock.yaml` | Registro das dependências resolvidas |
+| `src/app/` | Páginas, layouts e rotas do Next.js |
+| `src/app/globals.css` | Estilos globais e integração Tailwind CSS |
+| `tsconfig.json` | Configuração TypeScript do frontend |
+| `postcss.config.mjs` | Configuração do processamento CSS |
+| `AGENTS.md` | Orientações para agentes de desenvolvimento |
 
 O frontend será inicializado na raiz do monorepo
 durante a configuração do Next.js.
@@ -297,6 +302,50 @@ conforme o roadmap oficial.
 | [Segurança e integrações](docs/06_SECURITY_AND_INTEGRATIONS.md) | Privacidade, moderação e automações |
 | [Roadmap](docs/07_ROADMAP.md) | Planejamento e evolução |
 | [Estado de desenvolvimento](docs/08_DEV_STATE.md) | Progresso e decisões registradas |
+
+## Executando localmente
+
+### Pré-requisitos
+
+- Node.js >=24.15.0 e inferior a 25.
+- pnpm 10.33.4.
+- Git.
+
+### Instalação
+
+```bash
+git clone https://github.com/raiellgod/LifeForge.git
+cd LifeForge
+pnpm install --frozen-lockfile
+```
+
+### Desenvolvimento
+
+```bash
+pnpm dev
+```
+
+Acesse http://localhost:3000.
+
+### Validação
+
+```bash
+pnpm typecheck
+pnpm build
+```
+
+### Execução do build de produção
+
+```bash
+pnpm start
+```
+
+O frontend encontra-se em desenvolvimento inicial.
+
+A página disponível é uma interface temporária
+de validação da infraestrutura frontend.
+
+As funcionalidades de negócio ainda não estão disponíveis.
 
 ## Responsabilidade
 

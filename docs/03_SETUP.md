@@ -16,7 +16,9 @@ e validada tecnicamente na subfase 00.02.
 
 O pnpm workspace foi configurado e validado na 00.03.
 
-Próxima subfase: 00.04 — Next.js, React e TypeScript.
+A fundação do frontend foi implementada na 00.04.
+
+Próxima subfase: 00.05 — Backend Fastify.
 
 ### 1.1. Ambiente local
 
@@ -169,6 +171,77 @@ Nenhuma dependência da aplicação foi adicionada.
 
 O pnpm-lock.yaml deve ser versionado e atualizado
 pelo gerenciador de pacotes, não manualmente.
+
+### 1.8. Fundação do frontend
+
+Frontend configurado na subfase 00.04.
+
+#### Dependências instaladas
+
+| Dependência | Versão |
+|---|---|
+| Next.js | 16.5.0 |
+| React | 19.3.1 |
+| React DOM | 19.3.1 |
+| TypeScript | 7.0.2 |
+| Tailwind CSS | 4.3.5 |
+| @tailwindcss/postcss | 4.3.5 |
+| PostCSS | 8.5.34 |
+| @types/node | 24.19.4 |
+| @types/react | 19.3.3 |
+| @types/react-dom | 19.3.0 |
+
+#### Scripts disponíveis
+
+| Comando | Finalidade |
+|---|---|
+| pnpm dev | Servidor de desenvolvimento |
+| pnpm build | Build de produção |
+| pnpm start | Execução do build |
+| pnpm typecheck | Validação TypeScript |
+| pnpm audit | Auditoria de dependências |
+
+#### Configurações
+
+- App Router em src/app/.
+- TypeScript strict.
+- Tailwind CSS 4 com PostCSS.
+- Dependências diretas com versões exatas.
+- Lockfile compartilhado.
+- Prettier com formatação automática ao salvar.
+- Console Ninja conectado ao Next.js.
+
+#### Prettier
+
+A extensão está configurada no workspace do VS Code.
+
+A propriedade prettier.requireConfig permanece
+temporariamente desabilitada.
+
+A instalação e configuração definitiva do Prettier
+como dependência ocorrerão na subfase 00.09.
+
+#### Console Ninja
+
+Integração com Next.js confirmada.
+
+A conexão com o navegador e a execução de logs
+foram verificadas.
+
+O log temporário utilizado no teste foi removido.
+
+#### Arquivos gerados
+
+- .next/
+- node_modules/
+- next-env.d.ts
+- tsconfig.tsbuildinfo
+
+Os arquivos e diretórios gerados acima não devem
+ser versionados.
+
+AGENTS.md será versionado como documento auxiliar
+de orientação para agentes de desenvolvimento.
 
 ## 2. Pré-requisitos
 Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.

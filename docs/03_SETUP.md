@@ -99,6 +99,24 @@ final e remoção de espaços finais durante o salvamento.
 
 Nenhuma dependência da aplicação foi instalada.
 
+### 1.6. Ferramentas auxiliares de desenvolvimento
+
+| Ferramenta | Extensão VS Code | Estado |
+|---|---|---|
+| Prettier | esbenp.prettier-vscode | Instalada |
+| Console Ninja | wallabyjs.console-ninja | Instalada |
+
+Prettier será utilizado para padronizar a formatação
+dos arquivos compatíveis em todo o monorepo.
+
+Console Ninja será utilizado como ferramenta auxiliar
+de depuração em ambiente de desenvolvimento.
+
+A presença das extensões foi verificada em 02/12/2026.
+
+A configuração definitiva e os testes de integração
+ocorrerão nas subfases correspondentes.
+
 ## 2. Pré-requisitos
 Git, GitHub, Node.js LTS compatível, pnpm, Docker com Compose, editor (VS Code sugerido). Verificar `git --version`, `node --version`, `pnpm --version`, `docker --version`, `docker compose version`. Definir versão Node/pnpm no projeto e lockfile. Não instalar dependências globais desnecessárias.
 

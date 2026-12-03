@@ -11,8 +11,9 @@ Subfases validadas tecnicamente:
 - 00.01 — Criação do repositório GitHub.
 - 00.02 — Estrutura do monorepo.
 - 00.03 — Configuração do pnpm workspace.
+- 00.04 — Next.js, React e TypeScript.
 
-Próxima subfase: 00.04 — Next.js, React e TypeScript.
+Próxima subfase: 00.05 — Backend Fastify.
 
 Consulte 08_DEV_STATE.md para o registro atualizado
 do progresso e das evidências de implementação.

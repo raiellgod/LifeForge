@@ -47,7 +47,8 @@ README.md próprios para documentar suas responsabilidades.
 
 Todos os diretórios pertencem ao mesmo repositório Git.
 
-O frontend será inicializado na raiz do projeto na 00.04.
+O frontend foi inicializado na raiz do projeto na 00.04,
+utilizando Next.js App Router, React, TypeScript e Tailwind CSS.
 
 O pnpm workspace foi configurado e validado na 00.03,
 com dois pacotes independentes e um lockfile compartilhado.
@@ -55,8 +56,11 @@ com dois pacotes independentes e um lockfile compartilhado.
 A criação de diretórios e configurações adicionais
 ocorrerá conforme a necessidade de cada subfase.
 
-Os manifestos iniciais dos pacotes estão configurados.
-Ainda não existem aplicações executáveis.
+Os manifestos dos pacotes estão configurados.
+
+O frontend possui uma aplicação inicial executável.
+
+O backend ainda não possui servidor configurado.
 
 ### 2.2. Organização do pnpm workspace
 
@@ -81,6 +85,45 @@ pacotes Node.js.
 
 As dependências serão adicionadas aos respectivos
 pacotes conforme suas responsabilidades.
+
+### 2.3. Fundação do frontend
+
+Frontend inicializado na subfase 00.04.
+
+Estrutura implementada:
+
+```text
+src/
+└── app/
+    ├── globals.css
+    ├── layout.tsx
+    └── page.tsx
+```
+
+#### Decisões técnicas
+
+- Next.js App Router.
+- React com Server Components por padrão.
+- TypeScript em modo strict.
+- Tailwind CSS 4 integrado ao PostCSS.
+- Alias @/ direcionado ao diretório src/.
+- Configuração TypeScript independente do backend.
+- Turbopack como ferramenta de desenvolvimento.
+- Dependências diretas com versões exatas.
+
+#### Estado atual
+
+A rota principal apresenta uma página temporária
+de validação da infraestrutura frontend.
+
+O layout raiz define o idioma pt-BR.
+
+A identidade visual utilizada é provisória.
+
+O Design System definitivo será implementado
+na fase correspondente do roadmap.
+
+Nenhuma funcionalidade de negócio foi implementada.
 
 ## 3. Contratos técnicos propostos
 API HTTP JSON versionável, validação Zod no backend, autenticação Better Auth, autorização por proprietário/visibilidade/permissão, paginação e filtros. Respostas de erro estáveis e sem dados sensíveis. DTOs explícitos para público/privado; nunca serializar modelos de saúde diretamente. Rotas e payloads definitivos durante cada fase. Sessões de treino, confirmação, XP, inventário e outbox devem ter transações e chaves idempotentes. Correções retroativas recalculam projeções e preservam histórico. Eventos externos autenticados, deduplicados, com retry e auditoria. n8n não calcula regras de negócio. Cache nunca é fonte de verdade.

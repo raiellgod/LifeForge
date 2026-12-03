@@ -6,8 +6,8 @@ Data de consolidação do planejamento: 2026-12-01.
 Planejamento conceitual aprovado.
 Desenvolvimento iniciado na fase 00 — Fundação.
 
-- Última subfase validada tecnicamente: 00.03 — Configuração do pnpm workspace.
-- Próxima subfase: 00.04 — Next.js, React e TypeScript.
+- Última subfase validada tecnicamente: 00.04 — Fundação do frontend.
+- Próxima subfase: 00.05 — Backend Fastify.
 - Diretório oficial: `C:\Repo\LifeForge`.
 - Repositório Git local: confirmado.
 - Branch principal: `main`.
@@ -57,8 +57,9 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 |---|---|---|
 | 00.01 | Validada tecnicamente | Repositório local e remoto sincronizados, documentação versionada e configurações testadas |
 | 00.02 | Concluída | Estrutura validada, commit 7dffcc4, Pull Request #1 e merge e5e8535 |
-| 00.03 | Validada tecnicamente | Dois pacotes reconhecidos, filtros funcionais e lockfile consistente |
-| 00.04–00.10 | Não iniciadas | Aguardando encerramento da 00.03 |
+| 00.03 | Concluída | Dois pacotes reconhecidos, filtros funcionais e lockfile consistente |
+| 00.04 | Validada tecnicamente | Frontend executável, App Router, TypeScript e Tailwind CSS |
+| 00.05–00.10 | Não iniciadas | Aguardando encerramento da 00.04 |
 | 01–15 | Não iniciadas | Sem implementação |
 
 ### 2026-12-02 — Fase 00.01
@@ -363,6 +364,13 @@ chore/pnpm-workspace
 | Frozen lockfile | Aprovado |
 | Arquivos novos | 4 arquivos esperados |
 
+#### Histórico Git
+
+- a93578b (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from raiellgod/chore/pnpm-workspace
+- c603b01 (origin/chore/pnpm-workspace, chore/pnpm-workspace) chore: configure pnpm workspace and package manifests
+- 7f47e24 docs: finalize monorepo structure phase
+- e5e8535 Merge pull request #1 from raiellgod/chore/monorepo-structure
+
 #### Observações
 
 O pnpm apresentou aviso de atualização para uma
@@ -387,6 +395,100 @@ Nenhum serviço executável configurado.
 #### Próxima subfase
 
 00.04 — Next.js, React e TypeScript.
+
+### 2026-12-02 — Fase 00.04
+
+#### Objetivo
+
+Estabelecer a fundação executável do frontend LifeForge.
+
+#### Branch
+
+chore/nextjs-frontend-setup
+
+#### Decisões técnicas
+
+- Instalação manual do Next.js para preservar o monorepo.
+- Utilização do App Router.
+- React com Server Components por padrão.
+- TypeScript em modo strict.
+- Tailwind CSS 4 integrado ao PostCSS.
+- Dependências diretas com versões exatas.
+- Alias @/ para importações do frontend.
+- Layout raiz com idioma pt-BR.
+- Página temporária de validação.
+- Prettier com formatação automática ao salvar.
+- Console Ninja como ferramenta auxiliar de depuração.
+- Preservação e personalização do AGENTS.md.
+- Documentação oficial mantida como fonte de verdade.
+
+#### Arquivos criados
+
+- src/app/page.tsx
+- src/app/layout.tsx
+- src/app/globals.css
+- tsconfig.json
+- postcss.config.mjs
+- AGENTS.md (gerado pelo Next.js e personalizado)
+
+#### Arquivos atualizados
+
+- package.json
+- pnpm-lock.yaml
+- .vscode/settings.json
+- README.md
+- docs/02_ARCHITECTURE.md
+- docs/03_SETUP.md
+- docs/07_ROADMAP.md
+- docs/08_DEV_STATE.md
+
+#### Validações
+
+- Instalação das dependências concluída.
+- Servidor de desenvolvimento executado.
+- Rota principal respondendo HTTP 200.
+- Renderização React validada.
+- Estilização Tailwind CSS validada.
+- Typecheck inicial aprovado.
+- Build inicial aprovado.
+- Renderização estática confirmada.
+- Console Ninja conectado ao Next.js e navegador.
+- Log temporário removido.
+- Auditoria inicial sem vulnerabilidades conhecidas.
+- Manifesto de dependências revisado.
+- Arquivos gerados ignorados pelo Git.
+
+#### Correções realizadas
+
+A configuração prettier.requireConfig foi ajustada
+para permitir formatação antes da configuração
+definitiva do Prettier na subfase 00.09.
+
+As especificações das dependências diretas foram
+padronizadas para versões exatas.
+
+O AGENTS.md foi revisado e personalizado,
+preservando os blocos gerados pelo Next.js.
+
+#### Limites da implementação
+
+- Nenhum serviço backend configurado.
+- Nenhuma conexão com banco de dados.
+- Nenhuma autenticação implementada.
+- Nenhuma funcionalidade de negócio implementada.
+- Design System definitivo não implementado.
+- Nenhuma funcionalidade de versões futuras introduzida.
+
+#### Encerramento
+
+Fundação do frontend implementada.
+
+Commit, publicação da branch, Pull Request,
+merge e sincronização final pendentes.
+
+#### Próxima subfase
+
+00.05 — Backend Fastify.
 
 ## 5. Prompt de continuidade
 

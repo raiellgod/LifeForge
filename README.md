@@ -247,8 +247,8 @@ Consulte o [Roadmap oficial](docs/07_ROADMAP.md).
 - Planejamento da versão 1.0 aprovado.
 - Desenvolvimento iniciado em 02/12/2026.
 - Fase atual: 00 — Fundação.
-- Última subfase validada tecnicamente: 00.02 — Estrutura do monorepo.
-- Próxima subfase: 00.03 — Configuração do pnpm workspace.
+- Última subfase validada tecnicamente: 00.03 — Configuração do pnpm workspace.
+- Próxima subfase: 00.04 — Next.js, React e TypeScript.
 - Repositório local inicializado.
 - Repositório remoto conectado e sincronizado.
 - Documentação oficial versionada.
@@ -273,6 +273,10 @@ Consulte o [Setup e Infraestrutura](docs/03_SETUP.md).
 | `backend/` | API e regras de negócio |
 | `infrastructure/` | Configurações de infraestrutura |
 | `docs/` | Documentação técnica |
+| `package.json` | Manifesto do frontend e raiz do workspace |
+| `backend/package.json` | Manifesto do backend |
+| `pnpm-workspace.yaml` | Configuração do workspace |
+| `pnpm-lock.yaml` | Registro das dependências resolvidas |
 
 O frontend será inicializado na raiz do monorepo
 durante a configuração do Next.js.

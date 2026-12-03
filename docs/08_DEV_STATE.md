@@ -6,12 +6,12 @@ Data de consolidação do planejamento: 2026-12-01.
 Planejamento conceitual aprovado.
 Desenvolvimento iniciado na fase 00 — Fundação.
 
-- Última subfase validada tecnicamente: 00.02 — Estrutura do monorepo.
-- Próxima subfase: 00.03 — Configuração do pnpm workspace.
+- Última subfase validada tecnicamente: 00.03 — Configuração do pnpm workspace.
+- Próxima subfase: 00.04 — Next.js, React e TypeScript.
 - Diretório oficial: `C:\Repo\LifeForge`.
 - Repositório Git local: confirmado.
 - Branch principal: `main`.
-- Branch de desenvolvimento da 00.02: `chore/monorepo-structure`.
+- Branch de desenvolvimento da 00.03: `chore/pnpm-workspace`.
 - Versionamento: terminal integrado do VS Code.
 - GitHub Desktop: ferramenta auxiliar.
 - Commit inicial: `e8c5632` — Initial commit.
@@ -57,7 +57,8 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 |---|---|---|
 | 00.01 | Validada tecnicamente | Repositório local e remoto sincronizados, documentação versionada e configurações testadas |
 | 00.02 | Concluída | Estrutura validada, commit 7dffcc4, Pull Request #1 e merge e5e8535 |
-| 00.03–00.10 | Não iniciadas | Aguardando encerramento da 00.02 |
+| 00.03 | Validada tecnicamente | Dois pacotes reconhecidos, filtros funcionais e lockfile consistente |
+| 00.04–00.10 | Não iniciadas | Aguardando encerramento da 00.03 |
 | 01–15 | Não iniciadas | Sem implementação |
 
 ### 2026-12-02 — Fase 00.01
@@ -307,6 +308,85 @@ para integrar as subfases à main.
 #### Próxima subfase
 
 00.03 — Configuração do pnpm workspace.
+
+### 2026-12-02 — Fase 00.03
+
+#### Objetivo
+
+Configurar o pnpm workspace e estabelecer os manifestos
+iniciais dos pacotes frontend e backend.
+
+#### Branch
+
+chore/pnpm-workspace
+
+#### Decisões técnicas
+
+- Utilizar Node.js >=24.15.0 e inferior a 25.
+- Utilizar pnpm 10.33.4.
+- Definir versão inicial 0.1.0 para ambos os pacotes.
+- Manter lifeforge-web na raiz do workspace.
+- Manter lifeforge-api em backend/.
+- Utilizar lockfile compartilhado.
+- Habilitar engineStrict.
+- Impedir publicação acidental dos pacotes no npm.
+- Manter o repositório GitHub público.
+- Não instalar frameworks antes das respectivas subfases.
+- Não atualizar o pnpm sem avaliação de compatibilidade.
+
+#### Arquivos criados
+
+- package.json
+- backend/package.json
+- pnpm-workspace.yaml
+- pnpm-lock.yaml (gerado pelo pnpm)
+
+#### Arquivos atualizados
+
+- README.md
+- docs/02_ARCHITECTURE.md
+- docs/03_SETUP.md
+- docs/07_ROADMAP.md
+- docs/08_DEV_STATE.md
+
+#### Validações executadas
+
+| Teste | Resultado |
+|---|---|
+| Versão do Node.js | 24.15.0 |
+| Versão do pnpm | 10.33.4 |
+| Inicialização do workspace | Aprovada |
+| Reconhecimento dos pacotes | 2 pacotes |
+| Filtro lifeforge-web | Diretório raiz confirmado |
+| Filtro lifeforge-api | Diretório backend confirmado |
+| Geração do lockfile | Aprovada |
+| Frozen lockfile | Aprovado |
+| Arquivos novos | 4 arquivos esperados |
+
+#### Observações
+
+O pnpm apresentou aviso de atualização para uma
+versão major superior.
+
+A versão definida para o projeto foi mantida.
+
+Os arquivos iniciais foram criados na main,
+ainda sem commit. A criação da branch específica
+deve ser confirmada antes do versionamento.
+
+#### Encerramento
+
+Workspace configurado e validado tecnicamente.
+
+Commit, publicação da branch, Pull Request,
+integração à main e sincronização final pendentes.
+
+Nenhuma dependência da aplicação instalada.
+Nenhum serviço executável configurado.
+
+#### Próxima subfase
+
+00.04 — Next.js, React e TypeScript.
 
 ## 5. Prompt de continuidade
 

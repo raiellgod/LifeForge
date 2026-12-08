@@ -135,11 +135,43 @@ Rotas de erro apenas na instância temporária. Log de erro interno intencional.
 
 **Revisão e encerramento:**
 
-- [x] Implementação, correções e validação técnica.
-- [ ] Revisão documental final (reescrita preparada).
-- [ ] Validação do stage: 13 arquivos observados; `git diff --cached --check` apontou linha vazia extra em `backend/src/routes/health.routes.ts:13`.
-- [ ] Commit: `feat: initialize Fastify backend foundation` (hash pendente).
-- [ ] Push, Pull Request, merge e sincronização da main.
+#### Histórico Git
+
+- Branch: `chore/fastify-backend-setup`.
+- Commit de implementação: `fe6fb0c`.
+- Commit de correção: `7a16874`.
+- Pull Request: #4.
+- Commit de merge: `a8ba540`.
+- Branch de destino: `main`.
+- Integração confirmada em 08/12/2026.
+
+#### Validação da integração
+
+- Pull Request integrado à branch `main`.
+- Atualização local realizada com `git pull --ff-only`.
+- Branch local sincronizada com `origin/main`.
+- Working tree limpa.
+- Histórico Git conferido.
+
+#### Encerramento
+
+- [x] Implementação.
+- [x] Correções.
+- [x] Validação técnica.
+- [x] Revisão documental.
+- [x] Validação final do stage após correção.
+- [x] Commit.
+- [x] Push.
+- [x] Pull Request.
+- [x] Merge.
+- [x] Sincronização da branch main.
+- [ ] Commit de encerramento documental.
+
+Subfase 00.05 tecnicamente validada e integrada.
+
+#### Próxima subfase
+
+00.06 — Docker e PostgreSQL.
 
 Próxima etapa: 00.06 — Docker e PostgreSQL, somente após encerramento confirmado.
 

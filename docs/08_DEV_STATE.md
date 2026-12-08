@@ -1,39 +1,29 @@
 # 08 — Estado e continuidade
 
-Data de consolidação do planejamento: 2026-12-01.
-Última atualização de desenvolvimento: 2026-12-02.
+Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. Última atualização: 08/12/2026.
 
-Planejamento conceitual aprovado.
-Desenvolvimento iniciado na fase 00 — Fundação.
+## Estado atual
 
-- Última subfase validada tecnicamente: 00.04 — Fundação do frontend.
-- Próxima subfase: 00.05 — Backend Fastify.
-- Diretório oficial: `C:\Repo\LifeForge`.
-- Repositório Git local: confirmado.
-- Branch principal: `main`.
-- Branch de desenvolvimento da 00.03: `chore/pnpm-workspace`.
-- Versionamento: terminal integrado do VS Code.
-- GitHub Desktop: ferramenta auxiliar.
-- Commit inicial: `e8c5632` — Initial commit.
-- Documentação oficial: 10 arquivos rastreados.
-- Repositório remoto: conectado e sincronizado.
-- URL: https://github.com/raiellgod/LifeForge
-- Remote: origin.
-- Upstream: origin/main.
-- Visibilidade aprovada: pública.
-- Aplicação, schema, deploy e Figma: não implementados.
-- Testes de aplicação: ainda não configurados.
-
-Os dez documentos Markdown permanecem como fonte de verdade
-do planejamento e da continuidade do desenvolvimento.
+- Fase 00 — Fundação.
+- Última subfase concluída e integrada: 00.04 — Fundação do frontend.
+- Subfase em encerramento: 00.05 — Fundação do backend, validada tecnicamente.
+- Próxima subfase: 00.06 — Docker e PostgreSQL, somente após integração da 00.05.
+- Branch principal: `main`; branch atual da 00.05: `chore/fastify-backend-setup`.
+- Diretório: `C:\Repo\LifeForge`.
+- Repositório público: https://github.com/raiellgod/LifeForge; remote `origin`; upstream `origin/main`.
+- Frontend e API executáveis localmente; integração funcional, banco, schema, deploy e Figma ainda não implementados. Suíte permanente de testes ainda não configurada.
+- README e nove documentos oficiais são fonte de verdade. AGENTS.md é orientação auxiliar.
 
 ## 1. Método de trabalho obrigatório
+
 Português brasileiro. IA como professor e parceiro, não apenas gerador de código. Explicar o que, por quê e como; detalhar criação de arquivos, comandos, dependências, configuração, execução e validação. Não economizar detalhes necessários para aprender. Explorar tecnologias novas quando justificadas, explicar tradeoffs, estimular autonomia, celebrar marcos reais, apontar erros e questionar decisões ruins. Não expandir escopo sem aprovação. Mudanças pequenas: Procure/Troque por; grandes: solicitar arquivo atual e devolver inteiro. Não inventar conteúdo de arquivos. Implementar → testar → corrigir → validar → documentar → commit → avançar. Commits em inglês, revisão diff/status antes e depois do stage. Backend/banco fonte de verdade. Não marcar concluído sem evidência de testes.
 
 ## 2. Decisões fechadas
+
 Escopo 1.0, stack/monorepo, visual Ember/Cyber, dark exclusivo, mobile first, acessibilidade, privacidade, biblioteca, modalidades simples, plano ativo por modalidade, memória contextual por série, confirmação integral/parcial, Pacto, cap XP150, atributos100/dia, curva 60k, DES diário, recompensas não XP, escudos e sequências, imagem única, moderação em três níveis, IA externa sem API, versões futuras, dez documentos e roadmap 00–15.
 
 ## 3. Pendências e pontos de validação
+
 | Assunto | Resolver em |
 |---|---|
 | Versões, scripts, estrutura exata, licença código | 00 |
@@ -53,474 +43,110 @@ Escopo 1.0, stack/monorepo, visual Ember/Cyber, dark exclusivo, mobile first, ac
 A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 18–24 para todos. Não incentivar treino extra. Missões XP semanais somadas ao bônus semanal podem acelerar demais; priorizar cosméticos e simular. Saúde não pode influenciar ranking nem indiretamente: separar cap/projeções e recompensas. DES é lúdico, não avaliação de recuperação; evitar incentivo a subnotificar intensidade. Regras de intensidade ausente e dias sem plano precisam de decisão. Segurança e moderação são gates antes de expor dados reais, ainda que fases finais tratem homologação.
 
 ## 4. Registro de desenvolvimento
-| Fase | Estado | Evidência |
-|---|---|---|
-| 00.01 | Validada tecnicamente | Repositório local e remoto sincronizados, documentação versionada e configurações testadas |
-| 00.02 | Concluída | Estrutura validada, commit 7dffcc4, Pull Request #1 e merge e5e8535 |
-| 00.03 | Concluída | Dois pacotes reconhecidos, filtros funcionais e lockfile consistente |
-| 00.04 | Concluída | Frontend executável, commit 4ee4d05, Pull Request #3 e merge c1d3bcd |
-| 00.05–00.10 | Não iniciadas | Aguardando encerramento da 00.04 |
-| 01–15 | Não iniciadas | Sem implementação |
-
-### 2026-12-02 — Fase 00.01
-
-#### Objetivo
-
-Criar, configurar, validar e publicar o repositório
-oficial do LifeForge.
-
-#### Decisões técnicas
-
-- Nome do repositório: LifeForge.
-- Diretório local: `C:\Repo\LifeForge`.
-- Inicialização local através do GitHub Desktop.
-- Utilização conjunta de interface gráfica e terminal.
-- Branch principal: `main`.
-- Preservar o commit inicial automático.
-- Padronizar arquivos textuais em LF através do `.gitattributes`.
-- Preservar CRLF para scripts Windows `.bat` e `.cmd`.
-- Manter o repositório público desde o início, conforme decisão do proprietário.
-- Utilizar o README.md como apresentação pública do projeto.
-- Centralizar as instruções de continuidade para IA no 08_DEV_STATE.md.
-- Revisar informações sensíveis antes de publicar arquivos e commits.
-- Criar `.gitignore` específico para a stack aprovada.
-- Não definir licença do código sem homologação.
 
-#### Arquivos
-
-- `.gitattributes`: criado pelo GitHub Desktop e ajustado para padronização de quebras de linha.
-- `.gitignore`: criado manualmente.
-- `README.md`: apresentação pública, identidade, escopo, stack planejada, roadmap e estado do projeto.
-- `docs/03_SETUP.md`: registro do ambiente verificado.
-- `docs/07_ROADMAP.md`: atualização do estado.
-- `docs/08_DEV_STATE.md`: registro do desenvolvimento.
-
-#### Validações executadas
+| Subfase | Estado | Evidência Git |
+| --- | --- | --- |
+| 00.01 | Concluída | `e8c5632`, `42e2333`, `74e3b75` |
+| 00.02 | Concluída | `7dffcc4`, PR #1, merge `e5e8535` |
+| 00.03 | Concluída | `c603b01`, PR #2, merge `a93578b` |
+| 00.04 | Concluída | `4ee4d05`, PR #3, merge `c1d3bcd` |
+| 00.05 | Validada tecnicamente | Commit, push e merge pendentes |
+| 00.06–00.10 | Não iniciadas | — |
+| 01–15 | Não iniciadas | — |
 
-- Git, Node.js, pnpm, Docker, Compose e VS Code disponíveis.
-- Docker Engine respondendo com a versão 29.4.1.
-- Identidade Git configurada.
-- Branch padrão global: main.
-- Raiz Git confirmada com git rev-parse --show-toplevel.
-- Branch atual confirmada com git branch --show-current.
-- Histórico confirmado com git log --oneline.
-- Dez documentos oficiais confirmados com git ls-files.
-- Conteúdo original de .gitattributes inspecionado.
-- Avisos de conversão LF/CRLF identificados durante revisão do diff.
-- Política de quebras de linha ajustada e validada.
-- git ls-files --eol confirmou LF no índice e nos arquivos rastreados.
-- git check-attr confirmou LF para Markdown e CRLF para scripts .bat e .cmd.
-- git diff --check não apresentou problemas de whitespace.
-- Visualização inicial do README público validada no VS Code.
-- Visibilidade pública aprovada pelo proprietário.
-
-#### Testes do gitignore
-
-| Caminho | Resultado |
-|---|---|
-| .env | Ignorado |
-| backend/.env | Ignorado |
-| node_modules/test.txt | Ignorado |
-| .next/test.txt | Ignorado |
-| .env.example | Não ignorado |
-| pnpm-lock.yaml | Não ignorado |
-| docs/08_DEV_STATE.md | Rastreado pelo Git |
-
-Resultado: verificações aprovadas para os caminhos consultados.
-
-#### Histórico Git
-
-- e8c5632 — Initial commit.
-- 42e2333 — chore: configure gitignore and document project initialization.
-
-#### Validação final
-
-Data: 2026-12-02.
-
-- Stage revisado antes do commit.
-- Seis arquivos incluídos no commit de configuração.
-- Commit realizado pelo terminal do VS Code.
-- Repositório remoto publicado pelo GitHub Desktop.
-- Remote origin configurado.
-- Branch main associada a origin/main.
-- Git push executado com sucesso.
-- Working tree sem alterações pendentes.
-- Hash local e remoto idênticos.
-
-Hash validado:
-
-42e233319909555867a4fd736481c46e7422e5d4
-
-#### Encerramento
-
-Objetivos técnicos da subfase 00.01 atingidos.
+### 2026-12-02 — 00.01 — Repositório GitHub
 
-O encerramento definitivo exige o versionamento
-e a sincronização deste registro documental,
-além da conferência da visibilidade pública.
+**Decisões e arquivos:** repositório público LifeForge, criado e publicado pelo GitHub Desktop; branch main, `.gitattributes` com LF/CRLF para scripts Windows, `.gitignore`, README público, documentação oficial versionada. Licença não definida. Revisão de segredos antes de publicação.
 
-#### Próxima subfase
+**Validações:** Git, Node, pnpm, Docker Engine/Compose e VS Code; identidade Git, raiz e branch; `git ls-files`, `git ls-files --eol`, `git check-attr`, `git diff --check`; README visualizado. `.env`, `backend/.env`, `node_modules/test.txt` e `.next/test.txt` ignorados; `.env.example`, `pnpm-lock.yaml` e `docs/08_DEV_STATE.md` não ignorados. Stage de seis arquivos, working tree limpa, remote e upstream confirmados. Hash local/remoto validado: `42e233319909555867a4fd736481c46e7422e5d4`.
 
-00.02 — Estrutura do monorepo.
+**Commits:** `e8c5632` — Initial commit; `42e2333` — chore: configure gitignore and document project initialization; `74e3b75` — docs: finalize repository setup phase. Próxima etapa histórica: 00.02.
 
-Nenhuma dependência da aplicação instalada.
-Nenhuma funcionalidade de versões futuras implementada.
+### 2026-12-02 — 00.02 — Monorepo
 
-Ao concluir cada subfase registrar data, branch, arquivos alterados, decisões, comandos e resultados, testes, commit e próxima ação. Atualizar documento dono da regra, não duplicar versões divergentes. Se mudar decisão aprovada, registrar motivo e aprovação. Propostas e pendências não são autorização para inventar regra.
+**Branch:** `chore/monorepo-structure`.
 
-### 2026-12-02 — Fase 00.02
+**Decisões:** frontend na raiz, backend independente, infraestrutura centralizada, único histórico Git, monólito modular, sem estruturas futuras antecipadas. Branches curtas, commits/push pelo terminal, PR para main.
 
-#### Objetivo
+**Arquivos:** criados `backend/README.md`, `infrastructure/README.md` e `.vscode/settings.json`; atualizados README, arquitetura, setup, roadmap e estado.
 
-Estabelecer a estrutura inicial do monorepo,
-respeitando a arquitetura oficial do LifeForge.
+**Validações:** `git switch -c`, `git branch`, `mkdir -p backend infrastructure`, `pwd`, `ls -la`, `git check-ignore` e `git -C ... rev-parse --show-toplevel` confirmaram diretórios e raiz compartilhada, sem Git aninhado. Oito arquivos, 232 inserções e 10 remoções. Prettier e Console Ninja instalados. PR #1 integrado, `git pull --ff-only`, main sincronizada e limpa.
 
-#### Branch
+**Commits:** `7dffcc4` — chore: establish monorepo directory structure; `e5e8535` — merge PR #1. Próxima etapa histórica: 00.03.
 
-`chore/monorepo-structure`
+### 2026-12-02 — 00.03 — pnpm workspace
 
-#### Decisões técnicas
+**Branch:** `chore/pnpm-workspace`.
 
-- Manter o frontend Next.js na raiz do repositório.
-- Manter o backend em diretório independente.
-- Centralizar a infraestrutura em infrastructure/.
-- Utilizar monorepo com um único histórico Git.
-- Utilizar backend em monólito modular.
-- Documentar os diretórios iniciais com README.md.
-- Não criar estruturas de versões futuras antecipadamente.
-- Utilizar branches de curta duração por subfase.
-- Realizar commits e pushes pelo terminal do VS Code.
+**Decisões:** Node >=24.15.0 e inferior a 25, pnpm 10.33.4, dois pacotes privados no npm versão 0.1.0, manifestos independentes, `engineStrict`, lockfile compartilhado. Não atualizar pnpm por aviso de versão major. Arquivos inicialmente criados na main antes de versionamento em branch própria.
 
-#### Arquivos criados
+**Arquivos:** `package.json`, `backend/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`; README e quatro documentos técnicos atualizados.
 
-- `backend/README.md`
-- `infrastructure/README.md`
+**Validações:** versões, dois pacotes reconhecidos, filtros `lifeforge-web` e `lifeforge-api` apontando para diretórios corretos, geração do lockfile e frozen lockfile aprovados. Nenhum framework instalado nesta subfase.
 
-#### Arquivos atualizados
+**Commits:** `c603b01` — chore: configure pnpm workspace and package manifests; `a93578b` — merge PR #2. Próxima etapa histórica: 00.04.
 
-- `README.md`
-- `docs/02_ARCHITECTURE.md`
-- `docs/03_SETUP.md`
-- `docs/07_ROADMAP.md`
-- `docs/08_DEV_STATE.md`
+### 2026-12-02 a 2026-12-03 — 00.04 — Frontend
 
-#### Comandos executados
+**Branch:** `chore/nextjs-frontend-setup`.
 
-- `git switch -c chore/monorepo-structure`
-- `git branch --show-current`
-- `git branch`
-- `mkdir -p backend infrastructure`
-- `pwd`
-- `ls -la`
-- `ls -la backend`
-- `ls -la infrastructure`
-- `git check-ignore backend/README.md infrastructure/README.md`
-- `git -C backend rev-parse --show-toplevel`
-- `git -C infrastructure rev-parse --show-toplevel`
+**Decisões:** instalação manual Next.js para preservar monorepo, App Router, Server Components por padrão, TypeScript strict, Tailwind CSS 4/PostCSS, alias `@/`, layout pt-BR e página provisória. Prettier ao salvar; `prettier.requireConfig` temporariamente desabilitado; Console Ninja auxiliar. AGENTS.md personalizado preservando blocos gerados.
 
-#### Validações
+**Arquivos:** `src/app/page.tsx`, `layout.tsx`, `globals.css`, `tsconfig.json`, `postcss.config.mjs`, `AGENTS.md`; manifestos, lockfile, settings e documentação atualizados.
 
-- Diretório oficial confirmado.
-- Branch de desenvolvimento confirmada.
-- Diretórios backend e infrastructure presentes.
-- Arquivos README.md presentes.
-- Novos documentos não ignorados pelo Git.
-- Ambos os diretórios pertencem à mesma raiz Git.
-- Nenhum repositório Git aninhado identificado.
+**Validações:** servidor, HTTP 200, React, Tailwind, typecheck, build estático, Console Ninja no navegador, remoção de log temporário, auditoria sem vulnerabilidades conhecidas, revisão de manifesto, arquivos gerados ignorados. Integração: 14 arquivos, 1809 inserções e 13 remoções; PR #3 integrado, fast-forward e main limpa.
 
-#### Histórico Git
+**Commits:** `4ee4d05` — feat: initialize Next.js frontend foundation; `c1d3bcd` — merge PR #3. Encerrada em 03/12/2026. Avisos Markdown reservados à 00.09. Próxima etapa histórica: 00.05.
 
-- 74e3b75 — docs: finalize repository setup phase.
-- 7dffcc4 — chore: establish monorepo directory structure.
-- e5e8535 — Merge pull request #1.
+### 2026-12-03 a 2026-12-08 — 00.05 — Backend
 
-#### Validação final
+**Branch:** `chore/fastify-backend-setup`.
 
-- Oito arquivos incluídos no commit de implementação.
-- 232 inserções e 10 remoções.
-- Branch de desenvolvimento publicada.
-- Pull Request #1 integrado à main.
-- Main local atualizada com git pull --ff-only.
-- Sincronização com origin/main confirmada.
-- Working tree sem alterações pendentes.
-- Visibilidade pública do repositório confirmada.
-- Prettier instalado no VS Code.
-- Console Ninja instalado no VS Code.
+**Decisões:** Fastify 5.12.8, TypeScript 7.0.2, @types/node 24.19.4 e tsx 4.23.15; composição separada da escuta HTTP; interface local, tratamento de erros JSON, logs estruturados, encerramento controlado. esbuild 0.28.2 autorizado individualmente após inspeção. Workspace e lockfile compartilhados preservados.
 
-#### Encerramento
+**Arquivos criados:** `backend/tsconfig.json`, `backend/src/app.ts`, `backend/src/server.ts`, `backend/src/routes/health.routes.ts`.
 
-Subfase 00.02 concluída tecnicamente em 02/12/2026.
+**Arquivos modificados:** `backend/package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`; README raiz, README backend, arquitetura, setup, roadmap e estado.
 
-Estrutura inicial implementada, validada, versionada
-e integrada à branch principal.
+**Correções:** TS18046 (erro unknown), FSTDEP023 (configuração de logs depreciada), remoção de log temporário do Console Ninja e ajuste do teste inline para uma linha no Git Bash.
 
-O registro de encerramento deverá ser commitado
-e sincronizado antes de iniciar a subfase 00.03.
+**Validações:**
 
-Nenhuma dependência da aplicação instalada.
-Nenhum serviço executável configurado.
-Nenhuma funcionalidade futura implementada.
+- [x] Dependências instaladas e esbuild inspecionado/autorizado.
+- [x] Servidor em desenvolvimento e healthcheck no navegador/curl.
+- [x] Rota inexistente e método não registrado retornam 404.
+- [x] Erros 400 e 500 simulados via injeção de requisições.
+- [x] Console Ninja validado; log temporário removido.
+- [x] Typecheck, build e execução compilada.
+- [x] SIGINT e liberação da porta 3333.
+- [x] `backend/dist/` ignorado pelo Git.
+- [x] Frozen lockfile e auditoria sem vulnerabilidades conhecidas naquele momento.
+- [x] Typecheck/build do frontend e execução simultânea com API (ambos HTTP 200).
 
-#### Ferramentas de desenvolvimento aprovadas
+```text
+PASS /health 200
+PASS /not-found 404
+PASS /test-400 400
+PASS /test-500 500
+All API checks passed
+```
 
-- Prettier: formatação padronizada de todos os arquivos
-  compatíveis do frontend, backend e configurações.
-- Formatação automática ao salvar.
-- Console Ninja: apoio à depuração durante o desenvolvimento.
-- Extensões confirmadas:
-  - esbenp.prettier-vscode
-  - wallabyjs.console-ninja
+Rotas de erro apenas na instância temporária. Log de erro interno intencional. A última execução de teste não exibiu FSTDEP023. Nenhuma suíte permanente de testes criada nesta etapa. Banco, Prisma, autenticação, comunicação funcional frontend-backend e domínios ainda não implementados.
 
-A integração do Console Ninja será validada nas
-subfases 00.04 e 00.05.
+**Revisão e encerramento:**
 
-A instalação do Prettier como dependência do projeto
-e sua configuração oficial ocorrerão na subfase 00.09.
+- [x] Implementação, correções e validação técnica.
+- [ ] Revisão documental final (reescrita preparada).
+- [ ] Validação do stage: 13 arquivos observados; `git diff --cached --check` apontou linha vazia extra em `backend/src/routes/health.routes.ts:13`.
+- [ ] Commit: `feat: initialize Fastify backend foundation` (hash pendente).
+- [ ] Push, Pull Request, merge e sincronização da main.
 
-Nenhuma ferramenta de depuração deverá registrar
-credenciais ou informações sensíveis de usuários.
+Próxima etapa: 00.06 — Docker e PostgreSQL, somente após encerramento confirmado.
 
-#### Fluxo de versionamento simplificado
+## 5. Fluxo de versionamento e continuidade
 
-Antes do stage:
+Antes do stage: `git status --short`, `git diff --stat`, `git diff --check`. Revisar conteúdo pelo Source Control do VS Code. Após `git add`, usar `git status --short`, `git diff --cached --stat`, `git diff --cached --check`. Diff completo e `git ls-files --eol` apenas para investigação específica. Commits em inglês (Conventional Commits), branches curtas, push pelo terminal e PR para main. Registrar hashes e resultados após confirmação; não inventar evidências. Prettier em todos os arquivos compatíveis, configuração definitiva na 00.09; Console Ninja apenas em desenvolvimento.
 
-- git status --short
-- git diff --stat
-- git diff --check
+## 6. Prompt de continuidade
 
-Após revisar o conteúdo e executar git add:
-
-- git diff --cached --stat
-- git diff --cached --check
-- git status --short
-
-Realizar commit em inglês seguindo Conventional Commits
-e publicar através do terminal do VS Code.
-
-Utilizar git ls-files --eol e diffs completos no terminal
-somente quando necessários para investigações específicas.
-
-A revisão de conteúdo permanece obrigatória, podendo
-ser realizada pelo painel Source Control do VS Code.
-
-Utilizar branches de curta duração e Pull Requests
-para integrar as subfases à main.
-
-#### Próxima subfase
-
-00.03 — Configuração do pnpm workspace.
-
-### 2026-12-02 — Fase 00.03
-
-#### Objetivo
-
-Configurar o pnpm workspace e estabelecer os manifestos
-iniciais dos pacotes frontend e backend.
-
-#### Branch
-
-chore/pnpm-workspace
-
-#### Decisões técnicas
-
-- Utilizar Node.js >=24.15.0 e inferior a 25.
-- Utilizar pnpm 10.33.4.
-- Definir versão inicial 0.1.0 para ambos os pacotes.
-- Manter lifeforge-web na raiz do workspace.
-- Manter lifeforge-api em backend/.
-- Utilizar lockfile compartilhado.
-- Habilitar engineStrict.
-- Impedir publicação acidental dos pacotes no npm.
-- Manter o repositório GitHub público.
-- Não instalar frameworks antes das respectivas subfases.
-- Não atualizar o pnpm sem avaliação de compatibilidade.
-
-#### Arquivos criados
-
-- package.json
-- backend/package.json
-- pnpm-workspace.yaml
-- pnpm-lock.yaml (gerado pelo pnpm)
-
-#### Arquivos atualizados
-
-- README.md
-- docs/02_ARCHITECTURE.md
-- docs/03_SETUP.md
-- docs/07_ROADMAP.md
-- docs/08_DEV_STATE.md
-
-#### Validações executadas
-
-| Teste | Resultado |
-|---|---|
-| Versão do Node.js | 24.15.0 |
-| Versão do pnpm | 10.33.4 |
-| Inicialização do workspace | Aprovada |
-| Reconhecimento dos pacotes | 2 pacotes |
-| Filtro lifeforge-web | Diretório raiz confirmado |
-| Filtro lifeforge-api | Diretório backend confirmado |
-| Geração do lockfile | Aprovada |
-| Frozen lockfile | Aprovado |
-| Arquivos novos | 4 arquivos esperados |
-
-#### Histórico Git
-
-- c603b01 — chore: configure pnpm workspace and package manifests.
-- a93578b — Merge pull request #2.
-
-#### Observações
-
-O pnpm apresentou aviso de atualização para uma
-versão major superior.
-
-A versão definida para o projeto foi mantida.
-
-Os arquivos iniciais foram criados na main,
-ainda sem commit. A criação da branch específica
-deve ser confirmada antes do versionamento.
-
-#### Encerramento
-
-Workspace configurado e validado tecnicamente.
-
-Commit, publicação da branch, Pull Request,
-integração à main e sincronização final pendentes.
-
-Nenhuma dependência da aplicação instalada.
-Nenhum serviço executável configurado.
-
-#### Próxima subfase
-
-00.04 — Next.js, React e TypeScript.
-
-### 2026-12-02 — Fase 00.04
-
-#### Objetivo
-
-Estabelecer a fundação executável do frontend LifeForge.
-
-#### Branch
-
-chore/nextjs-frontend-setup
-
-#### Decisões técnicas
-
-- Instalação manual do Next.js para preservar o monorepo.
-- Utilização do App Router.
-- React com Server Components por padrão.
-- TypeScript em modo strict.
-- Tailwind CSS 4 integrado ao PostCSS.
-- Dependências diretas com versões exatas.
-- Alias @/ para importações do frontend.
-- Layout raiz com idioma pt-BR.
-- Página temporária de validação.
-- Prettier com formatação automática ao salvar.
-- Console Ninja como ferramenta auxiliar de depuração.
-- Preservação e personalização do AGENTS.md.
-- Documentação oficial mantida como fonte de verdade.
-
-#### Arquivos criados
-
-- src/app/page.tsx
-- src/app/layout.tsx
-- src/app/globals.css
-- tsconfig.json
-- postcss.config.mjs
-- AGENTS.md (gerado pelo Next.js e personalizado)
-
-#### Arquivos atualizados
-
-- package.json
-- pnpm-lock.yaml
-- .vscode/settings.json
-- README.md
-- docs/02_ARCHITECTURE.md
-- docs/03_SETUP.md
-- docs/07_ROADMAP.md
-- docs/08_DEV_STATE.md
-
-#### Validações
-
-- Instalação das dependências concluída.
-- Servidor de desenvolvimento executado.
-- Rota principal respondendo HTTP 200.
-- Renderização React validada.
-- Estilização Tailwind CSS validada.
-- Typecheck inicial aprovado.
-- Build inicial aprovado.
-- Renderização estática confirmada.
-- Console Ninja conectado ao Next.js e navegador.
-- Log temporário removido.
-- Auditoria inicial sem vulnerabilidades conhecidas.
-- Manifesto de dependências revisado.
-- Arquivos gerados ignorados pelo Git.
-
-#### Correções realizadas
-
-A configuração prettier.requireConfig foi ajustada
-para permitir formatação antes da configuração
-definitiva do Prettier na subfase 00.09.
-
-As especificações das dependências diretas foram
-padronizadas para versões exatas.
-
-O AGENTS.md foi revisado e personalizado,
-preservando os blocos gerados pelo Next.js.
-
-#### Limites da implementação
-
-- Nenhum serviço backend configurado.
-- Nenhuma conexão com banco de dados.
-- Nenhuma autenticação implementada.
-- Nenhuma funcionalidade de negócio implementada.
-- Design System definitivo não implementado.
-- Nenhuma funcionalidade de versões futuras introduzida.
-
-#### Histórico Git
-
-- 4ee4d05 — feat: initialize Next.js frontend foundation.
-- c1d3bcd — Merge pull request #3.
-
-#### Validação da integração
-
-- 14 arquivos novos ou modificados.
-- 1809 inserções e 13 remoções.
-- Branch de desenvolvimento publicada.
-- Pull Request #3 integrado à main.
-- Atualização local por fast-forward.
-- Sincronização com origin/main confirmada.
-- Working tree sem alterações pendentes.
-
-#### Encerramento
-
-Subfase 00.04 concluída em 03/12/2026.
-
-Fundação do frontend implementada, validada,
-versionada e integrada à branch principal.
-
-Os avisos de formatação Markdown serão avaliados
-na subfase 00.09.
-
-O Design System definitivo e as funcionalidades
-de negócio permanecem reservados às respectivas fases.
-
-#### Próxima subfase
-
-00.05 — Backend Fastify.
-
-## 5. Prompt de continuidade
-
-> Vamos continuar o desenvolvimento do LifeForge 1.0.
-> Leia integralmente o README e os nove arquivos de docs.
-> Trabalhe em PT-BR como professor e pair-programmer.
-> Utilize os documentos oficiais como fonte de verdade.
-> Consulte o registro mais recente de desenvolvimento e valide
-> o estado real do repositório antes de implementar.
-> Explique cada comando, arquivo, tecnologia e decisão.
-> Não pule etapas, não invente arquivos existentes e não
-> expanda o escopo sem aprovação.
-> Respeite a arquitetura, segurança, acessibilidade,
-> identidade visual e regras de negócio.
-> Ao concluir uma subfase, teste, corrija, valide,
-> documente e faça o commit antes de avançar.
+> Continue o LifeForge 1.0 em PT-BR como professor e pair-programmer. Leia README e os nove documentos oficiais integralmente. Verifique o estado real do repositório e o registro mais recente. Explique comandos, arquivos, tecnologias e decisões. Não invente arquivos, não pule etapas nem amplie escopo sem aprovação. Respeite arquitetura, segurança, acessibilidade, identidade visual e regras de negócio. Implemente, teste, corrija, valide, documente, faça commit e integre antes de avançar. Registre data, branch, arquivos, decisões, comandos, resultados, testes, hash confirmado e próxima ação. Atualize o documento dono da regra e preserve o histórico. Pendências não autorizam inventar regras.

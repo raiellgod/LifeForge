@@ -1,5 +1,7 @@
 packages:
   - "backend"
+allowBuilds:
+  esbuild: true
+engineStrict: true
 
 sharedWorkspaceLockfile: true
-engineStrict: true

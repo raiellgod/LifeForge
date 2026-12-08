@@ -4,7 +4,7 @@
 
 ![Version](https://img.shields.io/badge/Version-1.0_Core-FF6B35?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Em_desenvolvimento-FFC857?style=for-the-badge)
-![TypeScript](https://img.shields.io/badge/TypeScript-Stack_planejada-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
 ## Sobre o projeto
 
@@ -135,7 +135,7 @@ modo escuro e acessibilidade.
 
 Consulte o [Design System](docs/01_DESIGN_SYSTEM.md).
 
-## Stack tecnológica planejada
+## Stack tecnológica
 
 ### Frontend
 
@@ -171,8 +171,7 @@ Consulte o [Design System](docs/01_DESIGN_SYSTEM.md).
 - n8n.
 - Evolution API.
 
-As tecnologias serão instaladas, configuradas e validadas
-progressivamente durante o desenvolvimento.
+Next.js, React, TypeScript, Tailwind CSS, Fastify e pnpm já estão configurados. As demais tecnologias da aplicação serão implementadas nas etapas previstas.
 
 ## Arquitetura
 
@@ -244,50 +243,50 @@ Consulte o [Roadmap oficial](docs/07_ROADMAP.md).
 
 ## Estado atual
 
-- Planejamento da versão 1.0 aprovado.
-- Desenvolvimento iniciado em 02/12/2026.
-- Fase atual: 00 — Fundação.
-- Última subfase validada tecnicamente: 00.04 — Fundação do frontend.
-- Próxima subfase: 00.05 — Backend Fastify.
-- Repositório local inicializado.
-- Repositório remoto conectado e sincronizado.
-- Documentação oficial versionada.
+Atualizado em 08/12/2026 — versão 1.0 Core, fase 00 — Fundação.
 
-O LifeForge encontra-se em desenvolvimento.
+| Subfase | Situação |
+| --- | --- |
+| 00.01 — Repositório GitHub | Concluída |
+| 00.02 — Monorepo | Concluída |
+| 00.03 — pnpm workspace | Concluída |
+| 00.04 — Frontend | Concluída |
+| 00.05 — Backend | Validada tecnicamente; commit e integração pendentes |
+| 00.06 — Docker e PostgreSQL | Próxima etapa |
 
-Nenhuma funcionalidade da aplicação está disponível
-para utilização neste momento.
+O frontend possui uma página temporária e o backend responde a requisições HTTP. Ambos foram executados simultaneamente. Ainda não há integração funcional entre eles, banco de dados, autenticação, funcionalidades de negócio ou deploy confirmado.
 
-## Instalação e execução
+## Estrutura do repositório
 
-As instruções de instalação e execução serão
-disponibilizadas conforme a conclusão das etapas
-de configuração do ambiente.
+```text
+LifeForge/
+├── .vscode/
+├── backend/
+│   ├── src/
+│   │   ├── routes/health.routes.ts
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── package.json
+│   ├── README.md
+│   └── tsconfig.json
+├── docs/
+├── infrastructure/
+├── src/app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── postcss.config.mjs
+├── README.md
+└── tsconfig.json
+```
 
-Consulte o [Setup e Infraestrutura](docs/03_SETUP.md).
-
-### Estrutura inicial
-
-| Diretório | Responsabilidade |
-|---|---|
-| `backend/` | API e regras de negócio |
-| `infrastructure/` | Configurações de infraestrutura |
-| `docs/` | Documentação técnica |
-| `package.json` | Manifesto do frontend e raiz do workspace |
-| `backend/package.json` | Manifesto do backend |
-| `pnpm-workspace.yaml` | Configuração do workspace |
-| `pnpm-lock.yaml` | Registro das dependências resolvidas |
-| `src/app/` | Páginas, layouts e rotas do Next.js |
-| `src/app/globals.css` | Estilos globais e integração Tailwind CSS |
-| `tsconfig.json` | Configuração TypeScript do frontend |
-| `postcss.config.mjs` | Configuração do processamento CSS |
-| `AGENTS.md` | Orientações para agentes de desenvolvimento |
-
-O frontend será inicializado na raiz do monorepo
-durante a configuração do Next.js.
-
-A estrutura será expandida progressivamente
-conforme o roadmap oficial.
+Estrutura principal, sem arquivos gerados. O frontend ocupa a raiz do workspace; o backend possui manifesto independente. A infraestrutura será expandida conforme o roadmap.
 
 ## Documentação técnica
 
@@ -307,9 +306,9 @@ conforme o roadmap oficial.
 
 ### Pré-requisitos
 
+- Git.
 - Node.js >=24.15.0 e inferior a 25.
 - pnpm 10.33.4.
-- Git.
 
 ### Instalação
 
@@ -319,33 +318,64 @@ cd LifeForge
 pnpm install --frozen-lockfile
 ```
 
+Os comandos do backend abaixo pressupõem uma revisão que inclua a implementação da 00.05; sua integração à `main` ainda está pendente neste registro.
+
 ### Desenvolvimento
+
+Frontend, em um terminal na raiz:
 
 ```bash
 pnpm dev
 ```
 
-Acesse http://localhost:3000.
+Backend, em outro terminal na raiz:
 
-### Validação
+```bash
+pnpm --filter lifeforge-api dev
+```
+
+| Serviço | Endereço |
+| --- | --- |
+| Frontend | http://localhost:3000 |
+| Backend | http://127.0.0.1:3333 |
+| Healthcheck | http://127.0.0.1:3333/health |
+
+```bash
+curl http://127.0.0.1:3333/health
+```
+
+Resposta esperada:
+
+```json
+{
+  "status": "ok",
+  "service": "lifeforge-api"
+}
+```
+
+### Validação e compilação
 
 ```bash
 pnpm typecheck
 pnpm build
+pnpm --filter lifeforge-api typecheck
+pnpm --filter lifeforge-api build
+pnpm audit
 ```
 
-### Execução do build de produção
+### Execução compilada
+
+Em terminais independentes, após os builds:
 
 ```bash
 pnpm start
 ```
 
-O frontend encontra-se em desenvolvimento inicial.
+```bash
+pnpm --filter lifeforge-api start
+```
 
-A página disponível é uma interface temporária
-de validação da infraestrutura frontend.
-
-As funcionalidades de negócio ainda não estão disponíveis.
+Consulte [Setup e infraestrutura](docs/03_SETUP.md) e [Backend](backend/README.md) para detalhes técnicos.
 
 ## Responsabilidade
 

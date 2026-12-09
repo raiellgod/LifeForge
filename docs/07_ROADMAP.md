@@ -2,12 +2,13 @@
 
 16 fases (00–15). Cada subfase exige explicar, implementar, testar, corrigir, validar, documentar, versionar e integrar. Sem prazos artificiais. Os critérios de aceite abaixo são obrigatórios.
 
-## Progresso em 08/12/2026
+## Progresso em 09/12/2026
 
-- 00.01 a 00.04: concluídas.
-- 00.05: validada tecnicamente; commit e integração pendentes.
-- 00.06: próxima subfase, após encerramento da 00.05.
-- 00.07 a 00.10 e fases 01–15: não iniciadas.
+- 00.01 a 00.05: concluídas e integradas.
+- 00.06: implementada e validada tecnicamente;
+  encerramento documental e integração pendentes.
+- 00.07: próxima subfase — Prisma.
+- 00.08 a 00.10 e fases 01–15: não iniciadas.
 
 O histórico e as evidências ficam em [08_DEV_STATE.md](08_DEV_STATE.md).
 

@@ -2,7 +2,16 @@
 
 ## 1. Estado do ambiente
 
-Ambiente inicial verificado em 02/12/2026. Frontend concluído na 00.04; backend validado tecnicamente em 08/12/2026 na 00.05, com integração pendente. Próxima etapa: Docker e PostgreSQL (00.06).
+Ambiente inicial verificado em 02/12/2026.
+
+Frontend concluído na subfase 00.04 e backend
+concluído na subfase 00.05.
+
+Infraestrutura Docker e PostgreSQL implementada e
+validada em 09/12/2026 na subfase 00.06, atualmente
+em encerramento documental e versionamento.
+
+Próxima etapa: Prisma (00.07).
 
 ### 1.1. Ferramentas
 
@@ -66,9 +75,105 @@ Não autorizar automaticamente outras dependências.
 
 Não versionar `.next/`, `node_modules/`, `next-env.d.ts`, `tsconfig.tsbuildinfo` ou `backend/dist/` (JavaScript e source maps). `AGENTS.md` é versionado como orientação auxiliar, preservando os blocos do Next.js.
 
+### 1.6. Infraestrutura local — 00.06
+
+A infraestrutura do LifeForge foi implementada com
+Docker Compose e PostgreSQL 18.
+
+#### Arquivos
+
+- `infrastructure/compose.yaml`
+- `infrastructure/.env.example`
+- `infrastructure/.env` — exclusivamente local.
+- `infrastructure/README.md`
+
+#### Variáveis homologadas para a infraestrutura
+
+| Variável | Valor ou finalidade |
+| --- | --- |
+| POSTGRES_DB | lifeforge |
+| POSTGRES_USER | lifeforge |
+| POSTGRES_PASSWORD | Senha local obrigatória |
+| POSTGRES_PORT | 5434 |
+
+#### Preparação do ambiente
+
+O Docker Desktop deve estar em execução.
+
+```bash
+docker info --format '{{.ServerVersion}}'
+```
+
+Copiar o modelo de configuração:
+
+```bash
+cp -n infrastructure/.env.example infrastructure/.env
+```
+
+Preencher a senha local no arquivo `.env`.
+
+Validar a configuração:
+
+```bash
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml config --quiet
+```
+
+Iniciar o PostgreSQL:
+
+```bash
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml up -d --wait
+```
+
+Verificar o estado:
+
+```bash
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml ps
+```
+
+Validar a execução de consultas:
+
+```bash
+docker exec -it lifeforge-postgres psql -U lifeforge -d lifeforge -c "SELECT 1;"
+```
+
+#### Validações realizadas
+
+- Docker Engine e Docker Compose operacionais.
+- Configuração do Compose válida.
+- Download da imagem PostgreSQL 18.
+- Inicialização do container.
+- Healthcheck aprovado.
+- Identificação da versão PostgreSQL 18.7.
+- Banco e usuário conferidos.
+- Criação de tabela de teste.
+- Inserção e leitura de registro.
+- Remoção e recriação do container.
+- Recuperação do registro persistido.
+- Remoção da tabela de teste.
+- Conexão TCP pela porta 5434.
+- Consulta autenticada por cliente PostgreSQL externo.
+- Exclusão do container temporário de validação.
+- Preservação dos volumes dos demais projetos.
+- Proteção do arquivo `.env` pelo `.gitignore`.
+
+#### Observações
+
+A porta 5434 foi escolhida para evitar conflitos com
+outros projetos existentes no ambiente local.
+
+O cliente `psql` não está disponível diretamente no
+PATH do ambiente Windows. As consultas administrativas
+podem ser executadas pelo container PostgreSQL.
+
+A instalação de um cliente PostgreSQL nativo não é
+obrigatória para esta subfase.
+
+A configuração geral das variáveis de ambiente da
+aplicação será consolidada na subfase 00.08.
+
 ## 2. Instalação e execução
 
-Na raiz, em uma revisão que contenha a 00.05:
+Na raiz do repositório, para executar o backend:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -96,7 +201,14 @@ console-ninja pnpm --filter lifeforge-api exec tsx src/server.ts
 
 ## 3. Validação e bootstrap restante
 
-Workspace e filtros dos dois pacotes validados na 00.03; frontend, renderização e build na 00.04; backend, respostas HTTP, compilação, encerramento, frozen lockfile, auditoria e execução simultânea na 00.05. Evidências e commits em [08_DEV_STATE.md](08_DEV_STATE.md).
+- 00.03: workspace e filtros dos dois pacotes.
+- 00.04: frontend, renderização e build.
+- 00.05: backend, respostas HTTP, compilação,
+  encerramento, frozen lockfile, auditoria e
+  execução simultânea.
+- 00.06: Docker Compose, PostgreSQL, healthcheck,
+  isolamento, conectividade, autenticação e
+  persistência após recriação do container. Evidências e commits em [08_DEV_STATE.md](08_DEV_STATE.md).
 
 Próximas etapas: Compose PostgreSQL, Prisma e migração inicial, variáveis de ambiente, comunicação frontend/backend/banco, lint/formatação/testes e CI. Não executar migração destrutiva em produção. Docker instalado não implica banco configurado.
 

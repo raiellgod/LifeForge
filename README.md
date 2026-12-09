@@ -154,8 +154,11 @@ Consulte o [Design System](docs/01_DESIGN_SYSTEM.md).
 
 ### Banco de dados
 
-- PostgreSQL.
-- Prisma ORM.
+- PostgreSQL 18.
+- PostgreSQL 18.7 validado no ambiente local.
+- Prisma ORM — implementação prevista na subfase 00.07.
+- Migrations versionadas — planejadas.
+- Persistência local por meio de volume Docker.
 
 ### Infraestrutura e desenvolvimento
 
@@ -222,6 +225,40 @@ e não funcionalidades atualmente disponíveis.
 
 ### Desenvolvimento da versão 1.0
 
+### Infraestrutura local
+
+Com o Docker Desktop em execução, prepare o ambiente:
+
+```bash
+cp -n infrastructure/.env.example infrastructure/.env
+```
+
+Configure uma senha local segura na variável
+`POSTGRES_PASSWORD` do arquivo `infrastructure/.env`.
+
+Inicie o PostgreSQL:
+
+```bash
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml up -d --wait
+```
+
+O banco estará disponível em `127.0.0.1:5434`.
+
+Para consultar o estado da infraestrutura:
+
+```bash
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml ps
+```
+
+Para encerrar os serviços preservando os dados:
+
+```bash
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml down
+```
+
+Consulte a [documentação da infraestrutura](infrastructure/README.md)
+para informações adicionais.
+
 - [ ] 00 — Fundação
 - [ ] 01 — Design System
 - [ ] 02 — Autenticação e segurança
@@ -241,20 +278,31 @@ e não funcionalidades atualmente disponíveis.
 
 Consulte o [Roadmap oficial](docs/07_ROADMAP.md).
 
-## Estado atual
+### Estado atual
 
-Atualizado em 08/12/2026 — versão 1.0 Core, fase 00 — Fundação.
+O LifeForge encontra-se na Fase 00 — Fundação.
 
-| Subfase | Situação |
-| --- | --- |
-| 00.01 — Repositório GitHub | Concluída |
-| 00.02 — Monorepo | Concluída |
-| 00.03 — pnpm workspace | Concluída |
-| 00.04 — Frontend | Concluída |
-| 00.05 — Backend | Validada tecnicamente; commit e integração pendentes |
-| 00.06 — Docker e PostgreSQL | Próxima etapa |
+Implementações realizadas:
 
-O frontend possui uma página temporária e o backend responde a requisições HTTP. Ambos foram executados simultaneamente. Ainda não há integração funcional entre eles, banco de dados, autenticação, funcionalidades de negócio ou deploy confirmado.
+- Repositório GitHub configurado.
+- Estrutura inicial do monorepo.
+- Gerenciamento de dependências com pnpm workspace.
+- Frontend com Next.js, React, TypeScript e Tailwind CSS.
+- Backend com Node.js, Fastify e TypeScript.
+- Endpoint de verificação de saúde da API.
+- Tratamento padronizado de erros HTTP.
+- Infraestrutura local com Docker Compose.
+- PostgreSQL 18 com armazenamento persistente.
+- Isolamento de portas, redes e volumes.
+- Validação de leitura, escrita e persistência do banco.
+
+A subfase 00.06 está tecnicamente validada e em
+encerramento documental e de versionamento.
+
+A integração do backend com o banco de dados por meio
+do Prisma será realizada na subfase 00.07.
+
+As funcionalidades de negócio ainda não foram implementadas.
 
 ## Estrutura do repositório
 
@@ -271,6 +319,10 @@ LifeForge/
 │   └── tsconfig.json
 ├── docs/
 ├── infrastructure/
+|    ├── .env
+|    ├── .env.example
+|    ├── compose.yaml
+|    └── README.md
 ├── src/app/
 │   ├── globals.css
 │   ├── layout.tsx
@@ -318,7 +370,8 @@ cd LifeForge
 pnpm install --frozen-lockfile
 ```
 
-Os comandos do backend abaixo pressupõem uma revisão que inclua a implementação da 00.05; sua integração à `main` ainda está pendente neste registro.
+Os comandos do backend abaixo utilizam a implementação
+da subfase 00.05, concluída e integrada à branch `main`.
 
 ### Desenvolvimento
 

@@ -1,18 +1,25 @@
 # 08 — Estado e continuidade
 
-Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. Última atualização: 08/12/2026.
+Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. Última atualização: 09/12/2026.
 
 ## Estado atual
 
 - Fase 00 — Fundação.
-- Última subfase concluída e integrada: 00.04 — Fundação do frontend.
-- Subfase em encerramento: 00.05 — Fundação do backend, validada tecnicamente.
-- Próxima subfase: 00.06 — Docker e PostgreSQL, somente após integração da 00.05.
-- Branch principal: `main`; branch atual da 00.05: `chore/fastify-backend-setup`.
+- Última subfase concluída e integrada: 00.05 — Backend.
+- Subfase em encerramento: 00.06 — Docker e PostgreSQL.
+- Próxima subfase: 00.07 — Prisma, após integração da 00.06.
+- Branch principal: `main`.
+- Branch atual: `chore/docker-postgres-setup`.
 - Diretório: `C:\Repo\LifeForge`.
-- Repositório público: https://github.com/raiellgod/LifeForge; remote `origin`; upstream `origin/main`.
-- Frontend e API executáveis localmente; integração funcional, banco, schema, deploy e Figma ainda não implementados. Suíte permanente de testes ainda não configurada.
-- README e nove documentos oficiais são fonte de verdade. AGENTS.md é orientação auxiliar.
+- Repositório público: https://github.com/raiellgod/LifeForge.
+- Remote: `origin`.
+- Frontend, backend e PostgreSQL executáveis localmente.
+- Persistência do banco validada.
+- Integração funcional entre os componentes ainda pendente.
+- Prisma, schema, migrations, deploy e Figma ainda não implementados.
+- Suíte permanente de testes ainda não configurada.
+- README e nove documentos oficiais são fonte de verdade.
+- AGENTS.md é orientação auxiliar.
 
 ## 1. Método de trabalho obrigatório
 
@@ -50,8 +57,9 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | 00.02 | Concluída | `7dffcc4`, PR #1, merge `e5e8535` |
 | 00.03 | Concluída | `c603b01`, PR #2, merge `a93578b` |
 | 00.04 | Concluída | `4ee4d05`, PR #3, merge `c1d3bcd` |
-| 00.05 | Validada tecnicamente | Commit, push e merge pendentes |
-| 00.06–00.10 | Não iniciadas | — |
+| 00.05 | Concluída | `fe6fb0c`, `7a16874`, PR #4, merge `a8ba540`, docs `1fee6c0` |
+| 00.06 | Validada tecnicamente | Commit, push e merge pendentes |
+| 00.07–00.10 | Não iniciadas | — |
 | 01–15 | Não iniciadas | — |
 
 ### 2026-12-02 — 00.01 — Repositório GitHub
@@ -174,6 +182,152 @@ Subfase 00.05 tecnicamente validada e integrada.
 00.06 — Docker e PostgreSQL.
 
 Próxima etapa: 00.06 — Docker e PostgreSQL, somente após encerramento confirmado.
+
+### 2026-12-09 — 00.06 — Docker e PostgreSQL
+
+**Objetivo:** implementar a infraestrutura local do
+LifeForge com PostgreSQL persistente e isolado dos
+demais projetos.
+
+**Branch:** `chore/docker-postgres-setup`.
+
+**Base inicial:** `1fee6c0` — encerramento documental
+da fundação do backend.
+
+#### Tecnologias da infraestrutura
+
+| Tecnologia | Versão validada |
+| --- | --- |
+| Docker Engine | 29.4.1 |
+| Docker Compose | 5.1.3 |
+| PostgreSQL | 18.7 |
+
+#### Arquivos criados na 00.06
+
+- `infrastructure/compose.yaml`
+- `infrastructure/.env.example`
+- `infrastructure/.env` — local, não versionado.
+
+#### Documentação atualizada na 00.06
+
+- `README.md`
+- `infrastructure/README.md`
+- `docs/02_ARCHITECTURE.md`
+- `docs/03_SETUP.md`
+- `docs/07_ROADMAP.md`
+- `docs/08_DEV_STATE.md`
+
+#### Decisões técnicas da 00.06
+
+- Imagem oficial `postgres:18`.
+- Projeto Compose denominado `lifeforge`.
+- Container `lifeforge-postgres`.
+- Banco e usuário local denominados `lifeforge`.
+- Porta externa 5434 vinculada a `127.0.0.1`.
+- Porta interna padrão 5432.
+- Volume nomeado `lifeforge_postgres_data`.
+- Rede independente `lifeforge_default`.
+- Healthcheck com `pg_isready`.
+- Política de reinicialização `unless-stopped`.
+- Credenciais locais protegidas pelo `.gitignore`.
+- Modelo `.env.example` sem senha real.
+- Nenhuma alteração nos containers dos demais projetos.
+
+#### Validação técnica da 00.06
+
+- [x] Branch criada a partir da main sincronizada.
+- [x] Docker Engine operacional.
+- [x] Docker Compose operacional.
+- [x] Portas existentes verificadas.
+- [x] Configuração do Compose validada.
+- [x] Imagem PostgreSQL baixada.
+- [x] Container iniciado.
+- [x] Healthcheck aprovado.
+- [x] Versão PostgreSQL confirmada.
+- [x] Banco e usuário confirmados.
+- [x] Diretório de dados confirmado.
+- [x] Montagem do volume confirmada.
+- [x] Tabela de teste criada.
+- [x] Registro inserido e consultado.
+- [x] Container removido e recriado.
+- [x] Persistência do registro comprovada.
+- [x] Tabela de teste removida.
+- [x] Conectividade TCP validada.
+- [x] Consulta autenticada externa validada.
+- [x] Container temporário de teste removido.
+- [x] Volume temporário removido.
+- [x] Volumes dos demais projetos preservados.
+- [x] Arquivo de credenciais ignorado pelo Git.
+- [x] Consulta final SELECT 1 aprovada.
+
+#### Correções durante a implementação
+
+O Docker Engine inicialmente não estava disponível.
+Após inicialização do Docker Desktop, a comunicação
+com o serviço foi confirmada.
+
+O arquivo `infrastructure/.env` inicialmente não existia,
+impedindo a resolução das variáveis do Docker Compose.
+O arquivo foi criado localmente e a configuração validada.
+
+O cliente `psql` não estava disponível no PATH do Windows.
+A validação externa foi realizada utilizando um container
+cliente PostgreSQL e o endereço `host.docker.internal`.
+
+O container temporário `goofy_mendel` foi identificado
+e encerrado. Sua configuração AutoRemove permitiu a
+remoção automática do container e do volume anônimo.
+
+#### Evidência de persistência
+
+Foi criada a tabela `infrastructure_test`, contendo
+o registro:
+
+| id | message |
+| --- | --- |
+| 1 | LifeForge persistence test |
+
+O container foi removido com Docker Compose down,
+mantendo o volume nomeado.
+
+Após recriação do container, o registro foi recuperado
+com sucesso.
+
+A tabela de teste foi excluída e a ausência de tabelas
+foi confirmada com o comando `\dt`.
+
+#### Histórico Git da 00.06
+
+Commit previsto:
+
+`chore: configure Docker and PostgreSQL infrastructure`
+
+Hash: pendente de confirmação.
+
+Pull Request: pendente de confirmação.
+
+Merge: pendente de confirmação.
+
+#### Encerramento da 00.06
+
+- [x] Implementação.
+- [x] Correções.
+- [x] Validação técnica.
+- [x] Revisão documental final.
+- [x] Validação do stage.
+- [ ] Commit.
+- [ ] Push.
+- [ ] Pull Request.
+- [ ] Merge.
+- [ ] Sincronização da main.
+- [ ] Encerramento documental definitivo.
+
+#### Próxima subfase após a 00.06
+
+00.07 — Prisma.
+
+Iniciar somente após integração da infraestrutura
+na branch main e confirmação do encerramento da 00.06.
 
 ## 5. Fluxo de versionamento e continuidade
 

@@ -36,7 +36,7 @@ LifeForge/
 ```
 Estrutura exata de módulos e arquivos será definida na fase 00; não presumir arquivos existentes. Domínios: Identity, Library, Planning, Activity, Calendar, Care, Gamification, Community, Media, Integrations.
 
-### 2.1. Estrutura implementada até a 00.05
+### 2.1. Estrutura implementada até a 00.06
 
 | Pacote | Diretório | Responsabilidade |
 | --- | --- | --- |
@@ -59,6 +59,61 @@ App Router em `src/app/`, React Server Components por padrão, TypeScript strict
 - Logs estruturados e erros JSON sem detalhes internos.
 
 Frontend na porta 3000; backend restrito a `127.0.0.1:3333`. Ambos executam simultaneamente, mas ainda não se comunicam funcionalmente. Banco, autenticação, domínios e estruturas futuras permanecem planejados.
+
+### 2.4. Infraestrutura — 00.06
+
+A infraestrutura local utiliza Docker Compose para
+orquestração dos serviços necessários ao desenvolvimento.
+
+O PostgreSQL é executado em um container independente
+do frontend e do backend.
+
+#### Componentes implementados
+
+| Componente | Configuração |
+| --- | --- |
+| Projeto Compose | lifeforge |
+| Serviço | postgres |
+| Imagem | postgres:18 |
+| Container | lifeforge-postgres |
+| Rede | lifeforge_default |
+| Volume | lifeforge_postgres_data |
+| Host | 127.0.0.1 |
+| Porta externa | 5434 |
+| Porta interna | 5432 |
+
+#### Decisões de infraestrutura
+
+- Frontend e backend permanecem executados localmente.
+- PostgreSQL executado por meio do Docker Compose.
+- Serviços isolados dos demais projetos.
+- Banco publicado somente no endereço de loopback.
+- Credenciais configuradas por variáveis de ambiente.
+- Healthcheck implementado com `pg_isready`.
+- Reinicialização configurada como `unless-stopped`.
+- Dados armazenados em volume nomeado persistente.
+
+#### Persistência
+
+O volume é montado em `/var/lib/postgresql`.
+
+O diretório de dados identificado no PostgreSQL 18 é
+`/var/lib/postgresql/18/docker`.
+
+A persistência foi comprovada após remoção e recriação
+do container, sem exclusão do volume.
+
+#### Limites da implementação
+
+- Prisma ainda não configurado.
+- Backend ainda não conectado ao banco.
+- Schema de negócio ainda não implementado.
+- Migrations ainda não criadas.
+- Serviços opcionais ainda não provisionados.
+- Infraestrutura de produção ainda não configurada.
+
+A integração entre backend e PostgreSQL será iniciada
+na subfase 00.07.
 
 ## 3. Contratos técnicos propostos
 

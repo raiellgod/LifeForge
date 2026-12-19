@@ -4,10 +4,8 @@
 
 ## Progresso em 19/12/2026
 
-- 00.01 a 00.06: concluídas e integradas.
-- 00.07: tecnicamente validada; versionamento e
-  integração pendentes.
-- 00.08: próxima subfase após encerramento da 00.07.
+- 00.01 a 00.07: concluídas e integradas.
+- 00.08: próxima subfase — Variáveis de ambiente.
 - 00.09 a 00.10 e fases 01–15: não iniciadas.
 
 O histórico e as evidências ficam em

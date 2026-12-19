@@ -312,12 +312,13 @@ Implementações realizadas:
 - Validação de migrations em banco de dados isolado.
 - Auditoria e correção de vulnerabilidade transitiva.
 
-As subfases 00.01 a 00.06 foram tecnicamente
+As subfases 00.01 a 00.07 foram tecnicamente
 validadas e integradas à branch main.
 
-A subfase 00.07 — Prisma ORM foi tecnicamente
-validada em 19/12/2026, com versionamento e
-integração à main pendentes.
+A subfase 00.07 — Prisma ORM foi concluída
+em 19/12/2026.
+
+Próxima subfase: 00.08 — Variáveis de ambiente.
 
 O banco de dados principal permanece sem tabelas
 de negócio. A modelagem definitiva será implementada

@@ -1,7 +1,15 @@
+
 packages:
   - "backend"
+
 allowBuilds:
+  "@prisma/engines": true
   esbuild: true
+  prisma: true
+
 engineStrict: true
 
 sharedWorkspaceLockfile: true
+
+overrides:
+  "@prisma/config@7.10.1>effect": "3.22.1"

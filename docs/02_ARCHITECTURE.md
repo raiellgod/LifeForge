@@ -36,7 +36,7 @@ LifeForge/
 ```
 Estrutura exata de módulos e arquivos será definida na fase 00; não presumir arquivos existentes. Domínios: Identity, Library, Planning, Activity, Calendar, Care, Gamification, Community, Media, Integrations.
 
-### 2.1. Estrutura implementada até a 00.06
+### 2.1. Estrutura implementada até a 00.07
 
 | Pacote | Diretório | Responsabilidade |
 | --- | --- | --- |
@@ -58,7 +58,18 @@ App Router em `src/app/`, React Server Components por padrão, TypeScript strict
 - Construção separada da escuta HTTP, permitindo testes com `app.inject()`.
 - Logs estruturados e erros JSON sem detalhes internos.
 
-Frontend na porta 3000; backend restrito a `127.0.0.1:3333`. Ambos executam simultaneamente, mas ainda não se comunicam funcionalmente. Banco, autenticação, domínios e estruturas futuras permanecem planejados.
+Frontend na porta 3000; backend restrito ao endereço
+127.0.0.1:3333.
+
+Ambos executam simultaneamente, mas a comunicação
+funcional entre frontend e backend ainda não foi
+implementada.
+
+A integração entre backend e PostgreSQL está
+implementada na subfase 00.07.
+
+Autenticação e domínios de negócio permanecem
+planejados.
 
 ### 2.4. Infraestrutura — 00.06
 
@@ -103,17 +114,117 @@ O diretório de dados identificado no PostgreSQL 18 é
 A persistência foi comprovada após remoção e recriação
 do container, sem exclusão do volume.
 
-#### Limites da implementação
+#### Limites da implementação da infraestrutura
 
-- Prisma ainda não configurado.
-- Backend ainda não conectado ao banco.
-- Schema de negócio ainda não implementado.
-- Migrations ainda não criadas.
 - Serviços opcionais ainda não provisionados.
 - Infraestrutura de produção ainda não configurada.
+- Modelagem de negócio ainda não implementada.
 
-A integração entre backend e PostgreSQL será iniciada
-na subfase 00.07.
+### 2.5. Persistência — 00.07
+
+A camada de persistência utiliza Prisma ORM 7.10.1
+com o adaptador PostgreSQL e Prisma Client gerado
+em TypeScript.
+
+#### Componentes
+
+| Componente | Responsabilidade |
+| --- | --- |
+| Prisma ORM | Modelagem e gerenciamento do acesso aos dados |
+| Prisma Client | Interface tipada de acesso ao banco |
+| Prisma Adapter PG | Integração com o driver PostgreSQL |
+| pg | Comunicação com PostgreSQL |
+| Prisma Migrate | Gerenciamento de alterações estruturais |
+| dotenv | Carregamento das variáveis de ambiente |
+| Fastify | Gerenciamento do ciclo de vida da aplicação |
+
+#### Organização
+
+- backend/prisma/schema.prisma
+- backend/prisma7.config.ts
+- backend/src/lib/prisma.ts
+- backend/src/generated/prisma/
+- backend/scripts/check-database.ts
+
+O Prisma Client é gerado automaticamente e excluído
+do versionamento.
+
+#### Fluxo de persistência
+
+```text
+Frontend
+    |
+    v
+API Fastify
+    |
+    v
+Regras de negócio
+    |
+    v
+Prisma Client
+    |
+    v
+Prisma Adapter PG
+    |
+    v
+Driver pg
+    |
+    v
+PostgreSQL
+```
+
+A comunicação funcional entre frontend e API e as
+regras de negócio ainda serão implementadas.
+
+#### Ciclo de vida da conexão
+
+Cada instância da aplicação Fastify gerencia sua
+instância do Prisma Client.
+
+O encerramento da aplicação executa a desconexão
+por meio do hook onClose.
+
+A configuração estabelece limite de tempo para
+obtenção de conexão com o PostgreSQL.
+
+Não criar uma nova instância do Prisma Client
+a cada requisição HTTP.
+
+#### Disponibilidade
+
+A aplicação possui dois endpoints independentes:
+
+- GET /health: disponibilidade da API.
+- GET /health/database: disponibilidade do PostgreSQL.
+
+A indisponibilidade do PostgreSQL retorna HTTP 503
+na rota de banco, sem comprometer a rota de
+disponibilidade HTTP.
+
+A recuperação da conexão foi validada após
+restabelecimento do container PostgreSQL.
+
+#### Migrations
+
+O mecanismo de migrations foi validado utilizando
+um banco temporário separado do banco principal.
+
+Os artefatos temporários de teste e o banco auxiliar
+foram removidos.
+
+Migrations definitivas deverão ser versionadas
+quando os primeiros modelos de negócio forem
+implementados.
+
+Não executar migrations destrutivas em produção.
+
+#### Limites atuais
+
+- Banco principal sem tabelas de negócio.
+- Autenticação ainda não implementada.
+- Modelos de negócio ainda não implementados.
+- Seeds definitivas ainda não implementadas.
+- Comunicação funcional frontend/backend pendente.
 
 ## 3. Contratos técnicos propostos
 

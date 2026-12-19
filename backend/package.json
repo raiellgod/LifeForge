@@ -4,20 +4,31 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "dev": "pnpm run db:generate && tsx watch src/server.ts",
+    "build": "pnpm run db:generate && tsc",
     "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "pnpm run db:generate && tsc --noEmit",
+    "db:generate": "prisma generate --no-hints",
+    "db:validate": "prisma validate",
+    "db:check": "pnpm run db:generate && tsx scripts/check-database.ts",
+    "db:format": "prisma format",
+    "db:studio": "prisma studio"
   },
   "description": "LifeForge backend API and business logic.",
   "engines": {
     "node": ">=24.15.0 <25"
   },
   "dependencies": {
-    "fastify": "^5.12.8"
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "18.0.10",
+    "fastify": "^5.12.8",
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "prisma": "^7.10.1",
     "tsx": "4.23.15",
     "typescript": "7.0.2"
   }

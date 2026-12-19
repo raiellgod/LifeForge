@@ -5,21 +5,27 @@ Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. 
 ## Estado atual
 
 - Fase 00 — Fundação.
-- Última subfase concluída e integrada: 00.06 — Docker e PostgreSQL.
-- Próxima subfase: 00.07 — Prisma.
-- Branch principal: `main`.
-- Branch atual: `main`.
-- Diretório: `C:\Repo\LifeForge`.
+- Última subfase concluída e integrada: 00.06 —
+  Docker e PostgreSQL.
+- Subfase atual: 00.07 — Prisma ORM.
+- Estado: tecnicamente validada, encerramento pendente.
+- Próxima subfase: 00.08 — Variáveis de ambiente.
+- Branch principal: main.
+- Branch atual: chore/prisma-orm-setup.
+- Diretório: C:\Repo\LifeForge.
 - Repositório público: https://github.com/raiellgod/LifeForge.
-- Remote: `origin`.
-- Frontend, backend e PostgreSQL executáveis localmente.
-- Infraestrutura Docker validada, com persistência e conectividade confirmadas.
-- Integração do backend com o banco, Prisma, schema, migrations, deploy e Figma ainda não implementados.
+- Remote: origin.
+- Frontend e backend executáveis localmente.
+- Infraestrutura Docker e PostgreSQL implementada.
+- Prisma ORM e Prisma Client configurados.
+- Integração backend/PostgreSQL validada.
+- Healthchecks HTTP e PostgreSQL implementados.
+- Mecanismo de migrations validado em banco isolado.
+- Banco principal sem tabelas de negócio.
+- Comunicação funcional frontend/backend pendente.
+- Autenticação e domínios de negócio não implementados.
 - Suíte permanente de testes ainda não configurada.
-- Persistência do banco validada.
-- Integração funcional entre os componentes ainda pendente.
-- Prisma, schema, migrations, deploy e Figma ainda não implementados.
-- Suíte permanente de testes ainda não configurada.
+- Deploy e Figma ainda não implementados.
 - README e nove documentos oficiais são fonte de verdade.
 - AGENTS.md é orientação auxiliar.
 
@@ -61,7 +67,8 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | 00.04 | Concluída | `4ee4d05`, PR #3, merge `c1d3bcd` |
 | 00.05 | Concluída | `fe6fb0c`, `7a16874`, PR #4, merge `a8ba540`, docs `1fee6c0` |
 | 00.06 | Concluída | `8d866e8`, PR #5, merge `1119238` |
-| 00.07–00.10 | Não iniciadas | — |
+| 00.07 | Validada tecnicamente | Commit e PR pendentes |
+| 00.08–00.10 | Não iniciadas | — |
 | 01–15 | Não iniciadas | — |
 
 ### 2026-12-02 — 00.01 — Repositório GitHub
@@ -328,6 +335,223 @@ Subfase 00.06 tecnicamente validada e integrada à branch `main` em 09/12/2026.
 
 Iniciar somente após integração da infraestrutura
 na branch main e confirmação do encerramento da 00.06.
+
+### 2026-12-19 — 00.07 — Prisma ORM
+
+#### Objetivo
+
+Implementar a camada inicial de persistência
+do LifeForge por meio do Prisma ORM, integrando
+o backend Fastify ao PostgreSQL.
+
+#### Branch
+
+chore/prisma-orm-setup
+
+#### Dependências adicionadas
+
+Produção:
+
+- @prisma/client 7.10.1.
+- @prisma/adapter-pg 7.10.1.
+- pg 8.23.1.
+- dotenv 18.0.10.
+
+Desenvolvimento:
+
+- prisma 7.10.1.
+- @types/pg 8.23.1.
+
+#### Arquivos criados
+
+- backend/.env.example
+- backend/.gitignore
+- backend/prisma/schema.prisma
+- backend/prisma7.config.ts
+- backend/scripts/check-database.ts
+- backend/src/lib/prisma.ts
+
+O arquivo local backend/.env não é versionado.
+
+O Prisma Client gerado também permanece excluído
+do versionamento.
+
+#### Arquivos modificados
+
+- backend/package.json
+- backend/src/app.ts
+- backend/src/routes/health.routes.ts
+- pnpm-lock.yaml
+- pnpm-workspace.yaml
+
+#### Decisões técnicas
+
+- Utilização do Prisma ORM versão 7.
+- Uso do adaptador PostgreSQL.
+- Prisma Client gerado em TypeScript.
+- Configuração da CLI separada do runtime.
+- Geração automática do Client nos scripts necessários.
+- Gerenciamento do Prisma Client por instância Fastify.
+- Encerramento da conexão por meio do hook onClose.
+- Separação entre disponibilidade HTTP e PostgreSQL.
+- Nenhum modelo de negócio criado prematuramente.
+- Migrations de diagnóstico isoladas do banco principal.
+- Credenciais reais excluídas do versionamento.
+
+#### Validação técnica
+
+| Teste | Resultado |
+| --- | --- |
+| Instalação do Prisma | Aprovado |
+| Autorização dos scripts | Aprovado |
+| Formatação do schema | Aprovado |
+| Validação do schema | Aprovado |
+| Geração do Prisma Client | Aprovado |
+| Conexão com PostgreSQL | Aprovado |
+| Consulta SELECT 1 | Aprovado |
+| Typecheck | Aprovado |
+| Build | Aprovado |
+| Execução compilada | Aprovado |
+| Healthcheck HTTP | HTTP 200 |
+| Healthcheck PostgreSQL | HTTP 200 |
+| PostgreSQL indisponível | HTTP 503 |
+| HTTP durante indisponibilidade do banco | HTTP 200 |
+| Recuperação da conexão | Aprovado |
+| Encerramento via SIGINT | Aprovado |
+| Criação de migration isolada | Aprovado |
+| Aplicação de migration isolada | Aprovado |
+| Verificação do histórico de migrations | Aprovado |
+| Preservação do banco principal | Aprovado |
+| Comparação entre schema e banco | Sem diferenças |
+| Auditoria após correção | Sem vulnerabilidades conhecidas |
+
+#### Teste de indisponibilidade
+
+O container PostgreSQL foi interrompido
+intencionalmente durante a execução da API.
+
+A rota GET /health permaneceu retornando HTTP 200.
+
+A rota GET /health/database retornou HTTP 503
+com o código DATABASE_UNAVAILABLE.
+
+Após o restabelecimento do PostgreSQL, a rota
+de diagnóstico voltou a retornar HTTP 200 sem
+reinicialização da API.
+
+#### Encerramento controlado
+
+O encerramento da aplicação compilada por SIGINT
+confirmou as mensagens de início do shutdown,
+fechamento da conexão e encerramento da API.
+
+A execução pelo watcher de desenvolvimento não
+apresentou inicialmente essas mesmas mensagens.
+
+O comportamento foi confirmado pela execução
+direta do JavaScript compilado.
+
+#### Validação de migrations
+
+Foi utilizado o banco temporário
+lifeforge_migration_check.
+
+Migration gerada:
+
+20261219184703_smoke_test
+
+Tabelas verificadas:
+
+- MigrationSmokeTest
+- _prisma_migrations
+
+O banco temporário e os arquivos auxiliares da
+migration foram removidos após a validação.
+
+O banco principal lifeforge permaneceu sem tabelas.
+
+A comparação final retornou:
+
+```text
+No difference detected.
+```
+
+#### Vulnerabilidade identificada
+
+O pnpm audit identificou uma vulnerabilidade
+de severidade alta no pacote transitivo Effect.
+
+Advisory:
+
+GHSA-7589-6fvf-x4pw
+
+Foi aplicado um override específico para:
+
+```yaml
+overrides:
+  "@prisma/config@7.10.1>effect": "3.22.1"
+```
+
+Após a atualização, o encadeamento de dependências
+foi inspecionado novamente.
+
+Resultado da auditoria:
+
+```text
+No known vulnerabilities found
+```
+
+Typecheck, build, conexão e comparação entre
+schema e banco foram revalidados.
+
+O override deverá ser reavaliado em futuras
+atualizações do Prisma.
+
+#### Arquivos auxiliares do Prisma
+
+A CLI ofereceu a instalação de skills para
+agentes de inteligência artificial.
+
+Esses arquivos não fazem parte do escopo
+da subfase.
+
+A geração automatizada deve utilizar --no-hints
+para evitar a reinstalação interativa.
+
+A limpeza final dos arquivos auxiliares deve
+ser confirmada antes do commit.
+
+#### Documentação atualizada
+
+- README.md
+- backend/README.md
+- docs/02_ARCHITECTURE.md
+- docs/03_SETUP.md
+- docs/07_ROADMAP.md
+- docs/08_DEV_STATE.md
+
+#### Histórico Git da 00.07
+
+Commit de implementação: pendente.
+
+Pull Request: pendente.
+
+Merge na main: pendente.
+
+#### Encerramento
+
+Subfase tecnicamente validada em 19/12/2026.
+
+A conclusão definitiva depende da revisão
+dos arquivos, commit, push, Pull Request,
+merge e validação da branch principal.
+
+#### Próxima subfase
+
+00.08 — Variáveis de ambiente.
+
+Iniciar somente após confirmação do encerramento
+da subfase 00.07.
 
 ## 5. Fluxo de versionamento e continuidade
 

@@ -1,5 +1,6 @@
 import Fastify, { LogController } from "fastify";
 
+import { createPrismaClient } from "./lib/prisma.js";
 import { healthRoutes } from "./routes/health.routes.js";
 
 export function buildApp() {
@@ -17,7 +18,15 @@ export function buildApp() {
 }),
   });
 
-  app.register(healthRoutes);
+  const prisma = createPrismaClient();
+
+app.addHook("onClose", async () => {
+  await prisma.$disconnect();
+
+  app.log.info("Database connection closed");
+});
+
+app.register(healthRoutes, { prisma });
 
   app.setNotFoundHandler((_request, reply) => {
     return reply.code(404).send({

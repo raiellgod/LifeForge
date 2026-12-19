@@ -156,8 +156,11 @@ Consulte o [Design System](docs/01_DESIGN_SYSTEM.md).
 
 - PostgreSQL 18.
 - PostgreSQL 18.7 validado no ambiente local.
-- Prisma ORM — implementação prevista na subfase 00.07.
-- Migrations versionadas — planejadas.
+- Prisma ORM 7.10.1.
+- Prisma Client 7.10.1.
+- Prisma Adapter PostgreSQL.
+- Driver PostgreSQL pg.
+- Migrations versionadas com Prisma Migrate.
 - Persistência local por meio de volume Docker.
 
 ### Infraestrutura e desenvolvimento
@@ -174,7 +177,12 @@ Consulte o [Design System](docs/01_DESIGN_SYSTEM.md).
 - n8n.
 - Evolution API.
 
-Next.js, React, TypeScript, Tailwind CSS, Fastify e pnpm já estão configurados. As demais tecnologias da aplicação serão implementadas nas etapas previstas.
+Next.js, React, TypeScript, Tailwind CSS, Fastify,
+pnpm, Docker, PostgreSQL e Prisma ORM já estão
+configurados.
+
+As demais tecnologias da aplicação serão implementadas
+nas etapas previstas pelo roadmap. já estão configurados. As demais tecnologias da aplicação serão implementadas nas etapas previstas.
 
 ## Arquitetura
 
@@ -295,12 +303,25 @@ Implementações realizadas:
 - PostgreSQL 18 com armazenamento persistente.
 - Isolamento de portas, redes e volumes.
 - Validação de leitura, escrita e persistência do banco.
+- Integração do Prisma ORM com PostgreSQL.
+- Geração automatizada do Prisma Client.
+- Gerenciamento do ciclo de vida da conexão com o banco.
+- Endpoint independente de verificação da saúde do banco.
+- Tratamento de indisponibilidade do PostgreSQL.
+- Recuperação da conexão após restabelecimento do banco.
+- Validação de migrations em banco de dados isolado.
+- Auditoria e correção de vulnerabilidade transitiva.
 
-A subfase 00.06 foi tecnicamente validada e integrada
-à branch principal do projeto.
+As subfases 00.01 a 00.06 foram tecnicamente
+validadas e integradas à branch main.
 
-A integração do backend com o banco de dados por meio
-do Prisma será realizada na subfase 00.07.
+A subfase 00.07 — Prisma ORM foi tecnicamente
+validada em 19/12/2026, com versionamento e
+integração à main pendentes.
+
+O banco de dados principal permanece sem tabelas
+de negócio. A modelagem definitiva será implementada
+conforme as fases previstas pelo roadmap.
 
 As funcionalidades de negócio ainda não foram implementadas.
 
@@ -310,11 +331,21 @@ As funcionalidades de negócio ainda não foram implementadas.
 LifeForge/
 ├── .vscode/
 ├── backend/
+│   ├── prisma/
+│   │   └── schema.prisma
+│   ├── scripts/
+│   │   └── check-database.ts
 │   ├── src/
-│   │   ├── routes/health.routes.ts
+│   │   ├── lib/
+│   │   │   └── prisma.ts
+│   │   ├── routes/
+│   │   │   └── health.routes.ts
 │   │   ├── app.ts
 │   │   └── server.ts
+│   ├── .env.example
+│   ├── .gitignore
 │   ├── package.json
+│   ├── prisma7.config.ts
 │   ├── README.md
 │   └── tsconfig.json
 ├── docs/
@@ -370,8 +401,28 @@ cd LifeForge
 pnpm install --frozen-lockfile
 ```
 
-Os comandos do backend abaixo utilizam a implementação
-da subfase 00.05, concluída e integrada à branch `main`.
+Antes de iniciar o backend, configure suas variáveis
+de ambiente:
+
+```bash
+cp -n backend/.env.example backend/.env
+```
+
+Configure a variável `DATABASE_URL` utilizando as
+credenciais locais do PostgreSQL.
+
+Inicie a infraestrutura Docker conforme as
+instruções deste documento.
+
+Valide a conexão com o banco:
+
+```bash
+pnpm --filter lifeforge-api db:check
+```
+
+O Prisma Client será gerado automaticamente pelos
+scripts de desenvolvimento, verificação de tipos
+e compilação do backend.
 
 ### Desenvolvimento
 
@@ -391,7 +442,8 @@ pnpm --filter lifeforge-api dev
 | --- | --- |
 | Frontend | http://localhost:3000 |
 | Backend | http://127.0.0.1:3333 |
-| Healthcheck | http://127.0.0.1:3333/health |
+| Database healthcheck | http://127.0.0.1:3333/health/database |
+| PostgreSQL | 127.0.0.1:5434 |
 
 ```bash
 curl http://127.0.0.1:3333/health

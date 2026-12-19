@@ -10,7 +10,13 @@ concluído na subfase 00.05.
 Infraestrutura Docker e PostgreSQL implementada,
 validada e integrada à main em 09/12/2026.
 
-Próxima etapa: Prisma (00.07).
+Prisma ORM implementado e tecnicamente validado
+em 19/12/2026 na subfase 00.07.
+
+Versionamento e integração à main pendentes.
+
+Próxima subfase após o encerramento da 00.07:
+00.08 — Variáveis de ambiente.
 
 ### 1.1. Ferramentas
 
@@ -49,15 +55,45 @@ Windows; Git Bash no terminal integrado do VS Code (PowerShell 5.1 também verif
 | @types/react-dom | 19.3.0 | — |
 | Fastify | — | 5.12.8 |
 | tsx | — | 4.23.15 |
+| Prisma | — | 7.10.1 |
+| @prisma/client | — | 7.10.1 |
+| @prisma/adapter-pg | — | 7.10.1 |
+| pg | — | 8.23.1 |
+| @types/pg | — | 8.23.1 |
+| dotenv | — | 18.0.10 |
 
 Versões efetivamente observadas na instalação; consulte os manifestos e lockfile para intervalos declarados. Não presumir que versões resolvidas sejam sempre fixadas exatamente.
 
 O esbuild 0.28.2, transitivo de tsx, teve seu postinstall autorizado individualmente após inspeção de repositório, script e auditoria, via `pnpm approve-builds`:
 
-```yaml
-allowBuilds:
+```allowBuilds:
+  "@prisma/engines": true
   esbuild: true
+  prisma: true
 ```
+
+Os scripts de instalação do Prisma e Prisma Engines
+foram inspecionados e autorizados individualmente
+na subfase 00.07.
+
+Durante a auditoria foi identificada uma vulnerabilidade
+de severidade alta na dependência transitiva Effect,
+utilizada pelo pacote @prisma/config.
+
+Foi aplicado o seguinte override no pnpm-workspace.yaml:
+
+```yaml
+overrides:
+  "@prisma/config@7.10.1>effect": "3.22.1"
+```
+
+Após a atualização, a auditoria não identificou
+vulnerabilidades conhecidas.
+
+O override deverá ser reavaliado quando o Prisma
+atualizar sua dependência transitiva.
+
+Não atualizar versões major automaticamente.
 
 Não autorizar automaticamente outras dependências.
 
@@ -170,6 +206,116 @@ obrigatória para esta subfase.
 A configuração geral das variáveis de ambiente da
 aplicação será consolidada na subfase 00.08.
 
+### 1.7. Prisma ORM — 00.07
+
+#### Configuração
+
+| Item | Configuração |
+| --- | --- |
+| ORM | Prisma 7.10.1 |
+| Provider | postgresql |
+| Schema | backend/prisma/schema.prisma |
+| Configuração | backend/prisma7.config.ts |
+| Migrations | backend/prisma/migrations/ |
+| Client gerado | backend/src/generated/prisma/ |
+| Banco principal | lifeforge |
+| Host | 127.0.0.1 |
+| Porta | 5434 |
+| Schema PostgreSQL | public |
+
+#### Variáveis de ambiente
+
+Criar o arquivo local:
+
+```bash
+cp -n backend/.env.example backend/.env
+```
+
+Configurar:
+
+```env
+DATABASE_URL="postgresql://lifeforge:PASSWORD@127.0.0.1:5434/lifeforge?schema=public"
+```
+
+Utilizar a senha definida na infraestrutura local.
+
+Nunca registrar credenciais reais no Git.
+
+#### Geração do Prisma Client
+
+```bash
+pnpm --filter lifeforge-api db:generate
+```
+
+O Client é gerado automaticamente durante os
+scripts de desenvolvimento, verificação de tipos
+e compilação.
+
+O diretório backend/src/generated/prisma/
+não deve ser versionado.
+
+As sugestões interativas de instalação de skills
+auxiliares do Prisma são desabilitadas com --no-hints
+no script db:generate.
+
+#### Validação do schema e do banco
+
+```bash
+pnpm --filter lifeforge-api db:format
+pnpm --filter lifeforge-api db:validate
+pnpm --filter lifeforge-api db:check
+```
+
+A verificação do banco executa uma consulta SQL
+de diagnóstico e encerra a conexão ao finalizar.
+
+#### Migrations
+
+O mecanismo Prisma Migrate foi validado em um
+banco temporário chamado lifeforge_migration_check.
+
+Foram comprovadas:
+
+- Criação de migration.
+- Aplicação da migration.
+- Criação das tabelas esperadas.
+- Registro no histórico de migrations.
+- Sincronização entre schema e banco.
+- Preservação do banco principal.
+- Remoção do ambiente temporário.
+
+Nenhuma tabela de negócio foi criada nesta subfase.
+
+#### Verificação de diferenças
+
+```bash
+pnpm --filter lifeforge-api exec prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+```
+
+Resultado observado na validação da 00.07:
+
+```text
+No difference detected.
+```
+
+#### Healthchecks
+
+Com backend e PostgreSQL em execução:
+
+```bash
+curl -i http://127.0.0.1:3333/health
+curl -i http://127.0.0.1:3333/health/database
+```
+
+As respostas devem retornar HTTP 200.
+
+Se o PostgreSQL estiver indisponível, a rota
+/health/database deverá retornar HTTP 503,
+enquanto /health permanece disponível.
+
+O restabelecimento do PostgreSQL permite recuperar
+a conexão sem reiniciar a API.
+
 ## 2. Instalação e execução
 
 Na raiz do repositório, para executar o backend:
@@ -208,8 +354,19 @@ console-ninja pnpm --filter lifeforge-api exec tsx src/server.ts
 - 00.06: Docker Compose, PostgreSQL, healthcheck,
   isolamento, conectividade, autenticação e
   persistência após recriação do container. Evidências e commits em [08_DEV_STATE.md](08_DEV_STATE.md).
+  - 00.07: Prisma ORM, geração do Client, conexão
+  PostgreSQL, healthchecks, recuperação de conexão,
+  encerramento controlado, migrations isoladas
+  e auditoria de dependências.
 
-Próximas etapas: Compose PostgreSQL, Prisma e migração inicial, variáveis de ambiente, comunicação frontend/backend/banco, lint/formatação/testes e CI. Não executar migração destrutiva em produção. Docker instalado não implica banco configurado.
+Próximas etapas: consolidação das variáveis de
+ambiente, comunicação funcional frontend/backend,
+lint, formatação, testes e integração contínua.
+
+A criação das migrations de negócio ocorrerá
+conforme a implementação dos respectivos domínios.
+
+Não executar migrations destrutivas em produção.
 
 ## 4. Serviços locais propostos
 

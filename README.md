@@ -296,8 +296,8 @@ Implementações realizadas:
 - Isolamento de portas, redes e volumes.
 - Validação de leitura, escrita e persistência do banco.
 
-A subfase 00.06 está tecnicamente validada e em
-encerramento documental e de versionamento.
+A subfase 00.06 foi tecnicamente validada e integrada
+à branch principal do projeto.
 
 A integração do backend com o banco de dados por meio
 do Prisma será realizada na subfase 00.07.

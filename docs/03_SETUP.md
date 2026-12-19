@@ -7,9 +7,8 @@ Ambiente inicial verificado em 02/12/2026.
 Frontend concluído na subfase 00.04 e backend
 concluído na subfase 00.05.
 
-Infraestrutura Docker e PostgreSQL implementada e
-validada em 09/12/2026 na subfase 00.06, atualmente
-em encerramento documental e versionamento.
+Infraestrutura Docker e PostgreSQL implementada,
+validada e integrada à main em 09/12/2026.
 
 Próxima etapa: Prisma (00.07).
 

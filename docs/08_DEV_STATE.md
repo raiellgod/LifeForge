@@ -5,15 +5,17 @@ Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. 
 ## Estado atual
 
 - Fase 00 — Fundação.
-- Última subfase concluída e integrada: 00.05 — Backend.
-- Subfase em encerramento: 00.06 — Docker e PostgreSQL.
-- Próxima subfase: 00.07 — Prisma, após integração da 00.06.
+- Última subfase concluída e integrada: 00.06 — Docker e PostgreSQL.
+- Próxima subfase: 00.07 — Prisma.
 - Branch principal: `main`.
-- Branch atual: `chore/docker-postgres-setup`.
+- Branch atual: `main`.
 - Diretório: `C:\Repo\LifeForge`.
 - Repositório público: https://github.com/raiellgod/LifeForge.
 - Remote: `origin`.
 - Frontend, backend e PostgreSQL executáveis localmente.
+- Infraestrutura Docker validada, com persistência e conectividade confirmadas.
+- Integração do backend com o banco, Prisma, schema, migrations, deploy e Figma ainda não implementados.
+- Suíte permanente de testes ainda não configurada.
 - Persistência do banco validada.
 - Integração funcional entre os componentes ainda pendente.
 - Prisma, schema, migrations, deploy e Figma ainda não implementados.
@@ -58,7 +60,7 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | 00.03 | Concluída | `c603b01`, PR #2, merge `a93578b` |
 | 00.04 | Concluída | `4ee4d05`, PR #3, merge `c1d3bcd` |
 | 00.05 | Concluída | `fe6fb0c`, `7a16874`, PR #4, merge `a8ba540`, docs `1fee6c0` |
-| 00.06 | Validada tecnicamente | Commit, push e merge pendentes |
+| 00.06 | Concluída | `8d866e8`, PR #5, merge `1119238` |
 | 00.07–00.10 | Não iniciadas | — |
 | 01–15 | Não iniciadas | — |
 
@@ -298,15 +300,12 @@ foi confirmada com o comando `\dt`.
 
 #### Histórico Git da 00.06
 
-Commit previsto:
-
-`chore: configure Docker and PostgreSQL infrastructure`
-
-Hash: pendente de confirmação.
-
-Pull Request: pendente de confirmação.
-
-Merge: pendente de confirmação.
+- Branch: `chore/docker-postgres-setup`.
+- Commit de implementação: `8d866e8`.
+- Pull Request: #5.
+- Commit de merge: `1119238`.
+- Branch de destino: `main`.
+- Integração confirmada em 09/12/2026.
 
 #### Encerramento da 00.06
 
@@ -315,16 +314,17 @@ Merge: pendente de confirmação.
 - [x] Validação técnica.
 - [x] Revisão documental final.
 - [x] Validação do stage.
-- [ ] Commit.
-- [ ] Push.
-- [ ] Pull Request.
-- [ ] Merge.
-- [ ] Sincronização da main.
-- [ ] Encerramento documental definitivo.
+- [x] Commit.
+- [x] Push.
+- [x] Pull Request.
+- [x] Merge.
+- [x] Sincronização da branch principal.
+
+Subfase 00.06 tecnicamente validada e integrada à branch `main` em 09/12/2026.
 
 #### Próxima subfase após a 00.06
 
-00.07 — Prisma.
+00.07 — Prisma ORM.
 
 Iniciar somente após integração da infraestrutura
 na branch main e confirmação do encerramento da 00.06.

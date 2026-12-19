@@ -2,11 +2,9 @@
 
 16 fases (00–15). Cada subfase exige explicar, implementar, testar, corrigir, validar, documentar, versionar e integrar. Sem prazos artificiais. Os critérios de aceite abaixo são obrigatórios.
 
-## Progresso em 09/12/2026
+## Progresso em 19/12/2026
 
-- 00.01 a 00.05: concluídas e integradas.
-- 00.06: implementada e validada tecnicamente;
-  encerramento documental e integração pendentes.
+- 00.01 a 00.06: concluídas e integradas.
 - 00.07: próxima subfase — Prisma.
 - 00.08 a 00.10 e fases 01–15: não iniciadas.
 

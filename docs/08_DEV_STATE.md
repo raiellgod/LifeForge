@@ -559,6 +559,42 @@ main em 19/12/2026.
 Iniciar somente após confirmação do encerramento
 da subfase 00.07.
 
+### 2026-12-22 — Complemento da fundação — Forge Signature
+
+#### Objetivo
+
+Incorporar uma assinatura visual pessoal e discreta
+do desenvolvedor em todas as páginas da aplicação.
+
+#### Implementação
+
+- Componente global ForgeSignature.
+- Rosa e tridente estilizados.
+- Integração pelo RootLayout.
+- Estilização global com opacidade reduzida.
+- Elemento exclusivamente decorativo e acessível.
+- Nenhuma dependência adicional.
+
+#### Arquivos
+
+- src/app/forge-signature.tsx
+- src/app/layout.tsx
+- src/app/globals.css
+- docs/01_DESIGN_SYSTEM.md
+
+#### Diretriz permanente
+
+A assinatura deverá ser preservada nas futuras
+reformulações do Design System, incluindo as
+páginas públicas, privadas e administrativas.
+
+Esta implementação complementar não altera
+a numeração do roadmap oficial.
+
+#### Próxima subfase
+
+00.08 — Variáveis de ambiente.
+
 ## 5. Fluxo de versionamento e continuidade
 
 Antes do stage: `git status --short`, `git diff --stat`, `git diff --check`. Revisar conteúdo pelo Source Control do VS Code. Após `git add`, usar `git status --short`, `git diff --cached --stat`, `git diff --cached --check`. Diff completo e `git ls-files --eol` apenas para investigação específica. Commits em inglês (Conventional Commits), branches curtas, push pelo terminal e PR para main. Registrar hashes e resultados após confirmação; não inventar evidências. Prettier em todos os arquivos compatíveis, configuração definitiva na 00.09; Console Ninja apenas em desenvolvimento.

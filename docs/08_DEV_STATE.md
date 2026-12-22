@@ -6,8 +6,8 @@ Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. 
 
 - Fase 00 — Fundação.
 - Última subfase concluída e integrada:
-  00.07 — Prisma ORM.
-- Próxima subfase: 00.08 — Variáveis de ambiente.
+  00.08 — Variáveis de ambiente.
+- Próxima subfase: 00.09 — Lint, formatação e testes.
 - Branch principal: main.
 - Branch atual: main.
 - Diretório: C:\Repo\LifeForge.
@@ -20,7 +20,10 @@ Planejamento consolidado em 01/12/2026. Desenvolvimento iniciado em 02/12/2026. 
 - Healthchecks HTTP e PostgreSQL implementados.
 - Mecanismo de migrations validado em banco isolado.
 - Banco principal sem tabelas de negócio.
-- Comunicação funcional frontend/backend pendente.
+- Comunicação funcional frontend/backend validada.
+- Configuração centralizada de ambiente implementada.
+- Assinatura visual global ForgeSignature integrada.
+- Tratamento de indisponibilidade dos serviços validado.
 - Autenticação e domínios de negócio não implementados.
 - Suíte permanente de testes ainda não configurada.
 - Deploy e Figma ainda não implementados.
@@ -66,7 +69,7 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | 00.05 | Concluída | `fe6fb0c`, `7a16874`, PR #4, merge `a8ba540`, docs `1fee6c0` |
 | 00.06 | Concluída | `8d866e8`, PR #5, merge `1119238` |
 | 00.07 | Concluída | `a26aab7`, PR #6, merge `3bdd66c` |
-| 00.08 | Homologada; integração pendente | A registrar após commit |
+| 00.08 | Concluída | `751de9b`, `6ceea84`, PR #7, merge `8ec37f9` |
 | 00.09–00.10 | Não iniciadas | — |
 | 01–15 | Não iniciadas | — |
 
@@ -676,6 +679,13 @@ em 22/12/2026.
 - Recuperação da assinatura visual por meio do Git.
 - Preservação das alterações locais com git stash.
 
+#### Histórico Git
+
+- Assinatura visual: 751de9b.
+- Configuração de ambiente: 6ceea84.
+- Pull Request: #7.
+- Merge na main: 8ec37f9.
+
 #### Encerramento
 
 - [x] Implementação.
@@ -683,17 +693,17 @@ em 22/12/2026.
 - [x] Testes de integração.
 - [x] Validação técnica.
 - [x] Atualização da documentação.
-- [ ] Commit.
-- [ ] Push.
-- [ ] Pull Request.
-- [ ] Merge na main.
-- [ ] Validação pós-merge.
+- [x] Commit.
+- [x] Push.
+- [x] Pull Request.
+- [x] Merge na main.
+- [x] Validação pós-merge.
+
+Subfase 00.08 concluída em 22/12/2026.
 
 #### Próxima subfase
 
 00.09 — Lint, formatação e testes.
-
-Iniciar após a integração e validação da 00.08.
 
 ## 5. Fluxo de versionamento e continuidade
 

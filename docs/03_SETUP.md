@@ -10,13 +10,13 @@ concluído na subfase 00.05.
 Infraestrutura Docker e PostgreSQL implementada,
 validada e integrada à main em 09/12/2026.
 
-Prisma ORM implementado e tecnicamente validado
-em 19/12/2026 na subfase 00.07.
+Prisma ORM integrado à main em 19/12/2026.
 
-Versionamento e integração à main pendentes.
+Configuração de ambiente e comunicação entre
+frontend, backend e PostgreSQL implementadas,
+homologadas e integradas em 22/12/2026.
 
-Próxima subfase após o encerramento da 00.07:
-00.08 — Variáveis de ambiente.
+Próxima subfase: 00.09 — Lint, formatação e testes.
 
 ### 1.1. Ferramentas
 
@@ -417,10 +417,12 @@ console-ninja pnpm --filter lifeforge-api exec tsx src/server.ts
   PostgreSQL, healthchecks, recuperação de conexão,
   encerramento controlado, migrations isoladas
   e auditoria de dependências.
+  - 00.08: validação de ambiente, integração HTTP,
+  disponibilidade e recuperação dos serviços,
+  auditoria e compilação das aplicações.
 
-Próximas etapas: consolidação das variáveis de
-ambiente, comunicação funcional frontend/backend,
-lint, formatação, testes e integração contínua.
+Próximas etapas: lint, formatação,
+testes automatizados e integração contínua.
 
 A criação das migrations de negócio ocorrerá
 conforme a implementação dos respectivos domínios.

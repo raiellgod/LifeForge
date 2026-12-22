@@ -4,11 +4,9 @@
 
 ## Progresso em 22/12/2026
 
-- 00.01 a 00.07: concluídas e integradas.
-- 00.08: implementada e tecnicamente homologada.
-- 00.08: versionamento e integração pendentes.
-- Forge Signature: implementada e incorporada à
-  branch da subfase 00.08.
+- 00.01 a 00.08: concluídas e integradas.
+- Forge Signature: implementada, validada
+  e integrada à main.
 - 00.09: próxima subfase — Lint, formatação e testes.
 - 00.10 e fases 01–15: não iniciadas.
 

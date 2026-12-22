@@ -319,19 +319,19 @@ Implementações realizadas:
 - Assinatura visual global ForgeSignature.
 - Auditoria e correção de dependências transitivas.
 
-As subfases 00.01 a 00.07 foram tecnicamente
+As subfases 00.01 a 00.08 foram tecnicamente
 validadas e integradas à branch main.
 
 A subfase 00.07 — Prisma ORM foi concluída
 em 19/12/2026.
 
-A subfase 00.08 — Variáveis de ambiente foi implementada
-e tecnicamente homologada em 22/12/2026.
+A subfase 00.08 — Variáveis de ambiente foi concluída,
+integrada e validada em 22/12/2026.
 
-Integração à branch main pendente.
+A assinatura visual global ForgeSignature também
+está integrada à branch main.
 
-Próxima subfase após a integração: 00.09 —
-Lint, formatação e testes.
+Próxima subfase: 00.09 — Lint, formatação e testes.
 
 O banco de dados principal permanece sem tabelas
 de negócio. A modelagem definitiva será implementada

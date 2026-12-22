@@ -36,7 +36,7 @@ LifeForge/
 ```
 Estrutura exata de módulos e arquivos será definida na fase 00; não presumir arquivos existentes. Domínios: Identity, Library, Planning, Activity, Calendar, Care, Gamification, Community, Media, Integrations.
 
-### 2.1. Estrutura implementada até a 00.07
+### 2.1. Estrutura implementada até a 00.08
 
 | Pacote | Diretório | Responsabilidade |
 | --- | --- | --- |
@@ -225,6 +225,64 @@ Não executar migrations destrutivas em produção.
 - Modelos de negócio ainda não implementados.
 - Seeds definitivas ainda não implementadas.
 - Comunicação funcional frontend/backend pendente.
+
+### 2.6. Configuração de ambiente e integração — 00.08
+
+#### Componentes implementados
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| backend/src/config/env.ts | Validação com Zod |
+| src/lib/server/env.ts | Validação da URL da API |
+| src/lib/server/api-health.ts | Comunicação HTTP e healthchecks |
+| src/app/page.tsx | Exibição do estado dos serviços |
+| src/app/forge-signature.tsx | Assinatura visual global |
+
+#### Fluxo de comunicação
+
+```text
+Browser
+    |
+    v
+Next.js Server Component
+    |
+    v
+API Fastify
+    |
+    v
+Prisma ORM
+    |
+    v
+PostgreSQL
+```
+
+A comunicação utiliza HTTP e JSON, com tratamento
+de indisponibilidade, validação das respostas,
+limite de espera por requisição e ausência de
+cache nos healthchecks.
+
+A renderização da página inicial ocorre sob demanda.
+
+#### Configuração e segurança
+
+- Variáveis de ambiente independentes por aplicação.
+- Credenciais PostgreSQL restritas ao backend.
+- API_URL utilizada exclusivamente no servidor.
+- Módulos server-only para comunicação interna.
+- Validação das configurações antes do uso.
+- Tratamento de erros sem exposição de credenciais.
+
+#### Disponibilidade
+
+A indisponibilidade da API ou do PostgreSQL não
+deve impedir a renderização da página inicial.
+
+O frontend diferencia serviços disponíveis,
+indisponíveis e não verificados.
+
+A assinatura ForgeSignature permanece integrada
+ao RootLayout, independentemente da disponibilidade
+dos serviços.
 
 ## 3. Contratos técnicos propostos
 

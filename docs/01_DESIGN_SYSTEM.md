@@ -29,6 +29,30 @@ Monograma LF rotacionado, L martelo, F bancada/bigorna. Referência geométrica 
 ```
 Primário sem moldura; monocromático branco; marca d'água cinza opacidade .25; variante conquista com hexágono dourado. Proporções finais, favicon e wordmark pendentes.
 
+### 3.1. Assinatura visual do desenvolvedor
+
+O LifeForge possui uma assinatura visual discreta,
+representada por uma rosa e um tridente estilizados.
+
+A assinatura representa uma homenagem pessoal
+do idealizador do projeto.
+
+Diretrizes:
+
+- Presença global nas páginas da aplicação.
+- Integração por meio do RootLayout.
+- Opacidade reduzida.
+- Dimensões discretas.
+- Sem interação ou animação.
+- Sem interferência na navegação.
+- Elemento exclusivamente decorativo.
+- Compatibilidade com dispositivos móveis.
+- Independente da identidade visual principal.
+
+A assinatura deverá ser preservada nas futuras
+reformulações do Design System e nas novas
+áreas da aplicação.
+
 ## 4. UX e acessibilidade
 Mobile First, desktop igualmente completo. Personalização de dashboard e navegação; nenhuma função essencial exclusiva do desktop. Uso com uma mão, poucos toques, teclado numérico, salvamento automático, retomada, erro de rede explícito. Não depender de hover, arrastar ou rolagem horizontal. Alvos de toque preferencialmente 48px. Testar 320/360/390/430/768/1024/1440/1920px (proposta).
 Acessibilidade gratuita: fonte alternativa/sistema, tamanho, espaçamento de letras/linhas/parágrafos, alto contraste escuro, zoom/reflow, densidade e layout simplificados, redução de movimento, teclado, leitores NVDA/TalkBack/VoiceOver, controle por voz, alternativas a arrastar, legendas/transcrições/alt text, linguagem clara e ausência de limites de tempo desnecessários. Meta proposta WCAG 2.2 AA; axe-core, Lighthouse, eslint jsx-a11y, Playwright e testes manuais. Não declarar conformidade apenas por automação.

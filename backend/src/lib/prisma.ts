@@ -1,15 +1,11 @@
-
-import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client.js";
 
-export function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
+import { readEnv } from "../config/env.js";
 
-  if (!connectionString) {
-    throw new Error("DATABASE_URL is not configured.");
-  }
-
+export function createPrismaClient(
+  connectionString = readEnv().DATABASE_URL,
+) {
   const adapter = new PrismaPg({
     connectionString,
     connectionTimeoutMillis: 5000,

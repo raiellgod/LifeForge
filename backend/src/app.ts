@@ -3,7 +3,14 @@ import Fastify, { LogController } from "fastify";
 import { createPrismaClient } from "./lib/prisma.js";
 import { healthRoutes } from "./routes/health.routes.js";
 
-export function buildApp() {
+import {
+  readEnv,
+  type BackendEnv,
+} from "./config/env.js";
+
+export function buildApp(
+  env: BackendEnv = readEnv(),
+) {
   const app = Fastify({
     logger: {
       level: "info",
@@ -18,7 +25,7 @@ export function buildApp() {
 }),
   });
 
-  const prisma = createPrismaClient();
+  const prisma = createPrismaClient(env.DATABASE_URL);
 
 app.addHook("onClose", async () => {
   await prisma.$disconnect();

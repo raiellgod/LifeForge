@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+.forge-signature {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+
+  width: 24px;
+  height: 30px;
+
+  color: #b83a45;
+  opacity: 0.3;
+
+  pointer-events: none;
+  user-select: none;
+
+  z-index: 1;
+}

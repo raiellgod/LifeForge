@@ -66,7 +66,8 @@ A curva 60k com 500 pontos/semana leva ~27,6 meses para atributo; não prometer 
 | 00.05 | Concluída | `fe6fb0c`, `7a16874`, PR #4, merge `a8ba540`, docs `1fee6c0` |
 | 00.06 | Concluída | `8d866e8`, PR #5, merge `1119238` |
 | 00.07 | Concluída | `a26aab7`, PR #6, merge `3bdd66c` |
-| 00.08–00.10 | Não iniciadas | — |
+| 00.08 | Homologada; integração pendente | A registrar após commit |
+| 00.09–00.10 | Não iniciadas | — |
 | 01–15 | Não iniciadas | — |
 
 ### 2026-12-02 — 00.01 — Repositório GitHub
@@ -558,6 +559,141 @@ main em 19/12/2026.
 
 Iniciar somente após confirmação do encerramento
 da subfase 00.07.
+
+### 2026-12-22 — Complemento da fundação — Forge Signature
+
+#### Objetivo
+
+Incorporar uma assinatura visual pessoal e discreta
+do desenvolvedor em todas as páginas da aplicação.
+
+#### Implementação
+
+- Componente global ForgeSignature.
+- Rosa e tridente estilizados.
+- Integração pelo RootLayout.
+- Estilização global com opacidade reduzida.
+- Elemento exclusivamente decorativo e acessível.
+- Nenhuma dependência adicional.
+
+#### Arquivos
+
+- src/app/forge-signature.tsx
+- src/app/layout.tsx
+- src/app/globals.css
+- docs/01_DESIGN_SYSTEM.md
+
+#### Diretriz permanente
+
+A assinatura deverá ser preservada nas futuras
+reformulações do Design System, incluindo as
+páginas públicas, privadas e administrativas.
+
+Esta implementação complementar não altera
+a numeração do roadmap oficial.
+
+#### Próxima subfase
+
+00.08 — Variáveis de ambiente.
+
+### 2026-12-22 — 00.08 — Variáveis de ambiente
+
+#### Branch
+
+chore/environment-config.
+
+#### Objetivo
+
+Centralizar e validar as configurações de ambiente
+do frontend e backend, estabelecendo comunicação
+funcional entre Next.js, Fastify e PostgreSQL.
+
+#### Tecnologias
+
+- Zod 4.6.7.
+- dotenv.
+- Next.js Server Components.
+- Fetch API.
+- TypeScript.
+- Prisma ORM 7.10.1.
+
+#### Arquivos criados
+
+- .env.example
+- backend/src/config/env.ts
+- src/lib/server/env.ts
+- src/lib/server/api-health.ts
+
+#### Arquivos modificados
+
+- backend/.env.example
+- backend/package.json
+- backend/src/app.ts
+- backend/src/server.ts
+- backend/src/lib/prisma.ts
+- src/app/page.tsx
+- pnpm-workspace.yaml
+- pnpm-lock.yaml
+
+#### Integração da assinatura visual
+
+O commit 751de9b — feat: add global forge signature
+foi incorporado à branch chore/environment-config
+por meio de integração fast-forward.
+
+O componente original, sua estilização, integração
+ao RootLayout e documentação foram preservados.
+
+Nenhum redesenho da assinatura foi realizado.
+
+#### Validações realizadas
+
+- Instalação com frozen lockfile.
+- Validação das variáveis de ambiente.
+- Quatro testes negativos do backend.
+- Validação do schema Prisma.
+- Geração do Prisma Client.
+- Conectividade PostgreSQL.
+- Healthchecks HTTP.
+- Typecheck do frontend e backend.
+- Build do frontend e backend.
+- Execução compilada.
+- Dez testes manuais de integração.
+- Indisponibilidade e recuperação da API.
+- Indisponibilidade e recuperação do PostgreSQL.
+- Tratamento de configurações inválidas no frontend.
+- Preservação da assinatura visual durante falhas.
+- Proteção dos arquivos de ambiente.
+- Auditoria sem vulnerabilidades conhecidas.
+
+Resultados confirmados pelo desenvolvedor
+em 22/12/2026.
+
+#### Correções realizadas
+
+- Correção de vulnerabilidade transitiva do mysql2.
+- Restabelecimento da infraestrutura Docker.
+- Recuperação da assinatura visual por meio do Git.
+- Preservação das alterações locais com git stash.
+
+#### Encerramento
+
+- [x] Implementação.
+- [x] Testes negativos.
+- [x] Testes de integração.
+- [x] Validação técnica.
+- [x] Atualização da documentação.
+- [ ] Commit.
+- [ ] Push.
+- [ ] Pull Request.
+- [ ] Merge na main.
+- [ ] Validação pós-merge.
+
+#### Próxima subfase
+
+00.09 — Lint, formatação e testes.
+
+Iniciar após a integração e validação da 00.08.
 
 ## 5. Fluxo de versionamento e continuidade
 

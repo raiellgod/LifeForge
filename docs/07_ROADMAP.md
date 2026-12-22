@@ -2,11 +2,15 @@
 
 16 fases (00–15). Cada subfase exige explicar, implementar, testar, corrigir, validar, documentar, versionar e integrar. Sem prazos artificiais. Os critérios de aceite abaixo são obrigatórios.
 
-## Progresso em 19/12/2026
+## Progresso em 22/12/2026
 
 - 00.01 a 00.07: concluídas e integradas.
-- 00.08: próxima subfase — Variáveis de ambiente.
-- 00.09 a 00.10 e fases 01–15: não iniciadas.
+- 00.08: implementada e tecnicamente homologada.
+- 00.08: versionamento e integração pendentes.
+- Forge Signature: implementada e incorporada à
+  branch da subfase 00.08.
+- 00.09: próxima subfase — Lint, formatação e testes.
+- 00.10 e fases 01–15: não iniciadas.
 
 O histórico e as evidências ficam em
 [08_DEV_STATE.md](08_DEV_STATE.md).

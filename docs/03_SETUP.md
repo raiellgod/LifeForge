@@ -241,6 +241,65 @@ Utilizar a senha definida na infraestrutura local.
 
 Nunca registrar credenciais reais no Git.
 
+### 1.8. Configuração de ambiente — 00.08
+
+#### Arquivos de ambiente
+
+| Arquivo | Versionamento |
+| --- | --- |
+| .env.example | Sim |
+| .env.local | Não |
+| backend/.env.example | Sim |
+| backend/.env | Não |
+| infrastructure/.env.example | Sim |
+| infrastructure/.env | Não |
+
+#### Frontend
+
+```bash
+cp -n .env.example .env.local
+```
+
+```env
+API_URL=http://127.0.0.1:3333
+```
+
+#### Backend
+
+```bash
+cp -n backend/.env.example backend/.env
+```
+
+```env
+NODE_ENV=development
+API_HOST=127.0.0.1
+API_PORT=3333
+DATABASE_URL=postgresql://lifeforge:PASSWORD@127.0.0.1:5434/lifeforge?schema=public
+```
+
+Substituir PASSWORD pela senha local configurada
+na infraestrutura, com codificação adequada
+dos caracteres reservados.
+
+#### Validação
+
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter lifeforge-api db:validate
+pnpm --filter lifeforge-api db:check
+pnpm --filter lifeforge-api typecheck
+pnpm --filter lifeforge-api build
+pnpm typecheck
+pnpm build
+pnpm audit
+```
+
+As validações técnicas e os testes manuais de
+integração foram aprovados em 22/12/2026.
+
+Os testes automatizados permanentes serão
+implementados na subfase 00.09.
+
 #### Geração do Prisma Client
 
 ```bash

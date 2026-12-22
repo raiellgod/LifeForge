@@ -3,6 +3,29 @@
 ## 1. Privacidade e segurança
 Somente apelido e avatar permitido públicos por padrão. Todo resto privado ou opt-in explícito; dados sensíveis nunca compartilháveis, nem derivados em ranking, títulos, cosméticos ou sequências públicas. Google login com escopos mínimos, sem publicar foto automaticamente. Autorização backend por proprietário/role/visibilidade, DTOs separados, HTTPS, hash via Better Auth, criptografia autenticada de campos sensíveis (AES-256-GCM proposta), chaves fora do banco, rotação, backups protegidos. Máscara visual não substitui criptografia. Admin/moderador sem acesso indiscriminado à saúde; MFA admin proposto obrigatório, usuário opcional; rate limit, sessões revogáveis, auditoria, exportação/exclusão, consentimento versionado, retenção por finalidade. Não registrar segredos, dados clínicos ou payloads sensíveis em logs. Testar isolamento, IDOR, concorrência, uploads, CSRF/CORS conforme arquitetura, restauração. LGPD e revisão jurídica/profissional antes de lançamento público; não alegar conformidade já obtida.
 
+### 1.1. Proteções implementadas na fundação
+
+- Separação das variáveis de ambiente por aplicação.
+- Exclusão de credenciais reais do Git.
+- Modelos de configuração sem segredos reais.
+- Validação das variáveis do backend com Zod.
+- Rejeição de configurações inválidas na inicialização.
+- Comunicação frontend/backend pelo servidor Next.js.
+- Ausência de credenciais PostgreSQL no frontend.
+- Tratamento seguro de falhas de comunicação.
+- Auditoria de dependências diretas e transitivas.
+
+Na subfase 00.08 foi corrigida uma vulnerabilidade
+transitiva relacionada ao pacote mysql2, por meio
+de override no workspace.
+
+A auditoria posterior não identificou
+vulnerabilidades conhecidas.
+
+Essas medidas não substituem a implementação
+futura de autenticação, autorização, isolamento
+de usuários e proteção de dados sensíveis.
+
 ## 2. Menores
 Organização e conhecimento para todas as idades em princípio, social e publicação de fotos sociais 18+. Revisão LGPD/ECA/ECA Digital, verificação etária, consentimento/supervisão de responsável conforme exigência legal, antes de liberar recursos. Menor pode ter foto pessoal privada, avatar público iniciais/personagem ou imagem não identificável moderada. Adulto foto pública opt-in. Menor pode usar biblioteca, planos privados, propor texto de exercícios/modalidades, avaliar por estrelas; sem comentários públicos livres, chat, seguidores, ranking ou social. Imagens educativas de menores somente equipamentos/ilustrações/diagramas sem pessoas; não publicar corpo/rosto próprio ou alheio. Foto privada de equipamento possível; foto corporal privada não homologada. Adultos podem enviar demonstrações educativas moderadas, exibidas no exercício, não automaticamente no feed. Direitos de imagem, consentimento, remoção EXIF, armazenamento privado, URLs assinadas, recorte/desfoque; detecção de pessoa/rosto sem identificação biométrica. 1.0 regras e revisão humana, sem API paga de IA. Não tratar detecção como garantia.
 

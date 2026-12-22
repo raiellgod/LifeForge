@@ -311,6 +311,13 @@ Implementações realizadas:
 - Recuperação da conexão após restabelecimento do banco.
 - Validação de migrations em banco de dados isolado.
 - Auditoria e correção de vulnerabilidade transitiva.
+- Validação centralizada das variáveis do backend com Zod.
+- Configuração independente do ambiente do frontend.
+- Comunicação HTTP entre Next.js e Fastify.
+- Monitoramento de disponibilidade da API e do banco.
+- Tratamento de falhas e recuperação dos serviços.
+- Assinatura visual global ForgeSignature.
+- Auditoria e correção de dependências transitivas.
 
 As subfases 00.01 a 00.07 foram tecnicamente
 validadas e integradas à branch main.
@@ -318,7 +325,13 @@ validadas e integradas à branch main.
 A subfase 00.07 — Prisma ORM foi concluída
 em 19/12/2026.
 
-Próxima subfase: 00.08 — Variáveis de ambiente.
+A subfase 00.08 — Variáveis de ambiente foi implementada
+e tecnicamente homologada em 22/12/2026.
+
+Integração à branch main pendente.
+
+Próxima subfase após a integração: 00.09 —
+Lint, formatação e testes.
 
 O banco de dados principal permanece sem tabelas
 de negócio. A modelagem definitiva será implementada
@@ -420,6 +433,21 @@ Valide a conexão com o banco:
 ```bash
 pnpm --filter lifeforge-api db:check
 ```
+
+Configure também as variáveis do frontend:
+
+```bash
+cp -n .env.example .env.local
+```
+
+A variável API_URL define o endereço interno da API.
+
+```env
+API_URL=http://127.0.0.1:3333
+```
+
+O frontend não utiliza credenciais do PostgreSQL.
+A comunicação com a API ocorre pelo servidor Next.js.
 
 O Prisma Client será gerado automaticamente pelos
 scripts de desenvolvimento, verificação de tipos

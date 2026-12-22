@@ -30,8 +30,11 @@ Disponíveis:
 - Geração automatizada do Prisma Client.
 - Mecanismo de migrations validado em banco isolado.
 
-Zod, Better Auth e domínios de negócio ainda
-não foram implementados.
+A validação centralizada das variáveis de ambiente
+com Zod foi implementada na subfase 00.08.
+
+Better Auth e os domínios de negócio permanecem
+planejados para as próximas fases.
 
 ## Dependências instaladas
 
@@ -47,6 +50,7 @@ não foram implementados.
 | pg | 8.23.1 |
 | @types/pg | 8.23.1 |
 | dotenv | 18.0.10 |
+| Zod | 4.6.7 |
 
 Consulte o manifesto e o lockfile para verificar
 as versões declaradas e resolvidas.
@@ -66,6 +70,7 @@ as versões declaradas e resolvidas.
 | .env.example | Modelo de variáveis de ambiente |
 | tsconfig.json | Configuração TypeScript |
 | package.json | Dependências e scripts |
+| src/config/env.ts | Leitura e validação centralizada do ambiente |
 
 ## Configuração do ambiente
 
@@ -88,6 +93,25 @@ Caracteres reservados presentes na senha devem ser
 codificados adequadamente para utilização na URL.
 
 Nunca versionar credenciais reais.
+
+### Variáveis homologadas
+
+| Variável | Configuração local |
+| --- | --- |
+| NODE_ENV | development |
+| API_HOST | 127.0.0.1 |
+| API_PORT | 3333 |
+| DATABASE_URL | URL obrigatória do PostgreSQL |
+
+A configuração é validada antes da abertura do
+servidor HTTP.
+
+Configurações inválidas impedem a inicialização
+da aplicação, com identificação da variável
+incorreta e código de saída 1.
+
+Credenciais e valores sensíveis não devem ser
+expostos nas mensagens de erro.
 
 ## Infraestrutura
 
